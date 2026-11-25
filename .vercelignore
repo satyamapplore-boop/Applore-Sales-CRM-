@@ -1,0 +1,4 @@
+scripts/
+supabase/
+node_modules/
+.env

@@ -1,0 +1,7 @@
+node_modules/
+scripts/vapid.json
+scripts/seed.json
+scripts/seed.err
+.env
+.env.local
+.vercel

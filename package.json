@@ -1,0 +1,16 @@
+{
+  "name": "applore-sales-crm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Applore Sales CRM — static prototype wired to Supabase, with Vercel Cron push reminders.",
+  "scripts": {
+    "gen-vapid": "node scripts/gen-vapid.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.47.10",
+    "web-push": "3.6.7"
+  },
+  "engines": {
+    "node": "20.x"
+  }
+}

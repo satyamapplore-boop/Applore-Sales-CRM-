@@ -1,0 +1,25 @@
+  iso(d){ const z=new Date(d.getTime()-d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); }
+  parse(s){ const a=s.split('-').map(Number); return new Date(a[0],a[1]-1,a[2]); }
+  today(){ return this.iso(new Date()); }
+  add(s,n){ const d=this.parse(s); d.setDate(d.getDate()+n); return this.iso(d); }
+  diff(a,b){ return Math.round((this.parse(a)-this.parse(b))/864e5); }
+  dow(s){ return this.parse(s).getDay(); }
+  isWd(s){ const w=this.dow(s); return w>0&&w<6; }
+  lastWd(s){ while(!this.isWd(s)) s=this.add(s,-1); return s; }
+  fmt(s){ if(!s) return '—'; const d=this.parse(s); return d.getDate()+' '+this.K.mon[d.getMonth()]; }
+  fmtL(s){ const d=this.parse(s); return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+', '+d.getDate()+' '+this.K.mon[d.getMonth()]; }
+  fmtT(t){ if(!t) return ''; const a=t.split(':').map(Number); const h=a[0]%12||12; return h+':'+String(a[1]).padStart(2,'0')+' '+(a[0]>=12?'PM':'AM'); }
+  money(n){ n=Math.round(n); if(n>=1e7) return '₹'+(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' Cr'; if(n>=1e5){ const v=n/1e5; return '₹'+(v>=10?Math.round(v):v.toFixed(1).replace(/\.0$/,''))+' L'; } if(n>=1e3) return '₹'+Math.round(n/1e3)+'k'; return '₹'+n; }
+  ago(ts){ const m=Math.round((Date.now()-ts)/6e4); if(m<1) return 'Just now'; if(m<60) return m+'m ago'; const h=Math.round(m/60); if(h<24) return h+'h ago'; const d=Math.round(h/24); return d===1?'Yesterday':d+'d ago'; }
+  nice(mx){ const p=Math.pow(10,Math.floor(Math.log10(mx))), f=mx/p; return (f<=1?1:f<=2?2:f<=4?4:f<=8?8:10)*p; }
+  minD(a,b){ return a<b?a:b; }
+  inR(d,r){ return !!d&&d>=r[0]&&d<=r[1]; }
+  fyMonths(){ const d=this.parse(this.today()),y=d.getMonth()>=10?d.getFullYear():d.getFullYear()-1,out=[]; for(let k=0;k<5;k++){ const x=new Date(y,10+k,1); out.push({key:'mo:'+x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'),label:this.K.monL[x.getMonth()]+' '+x.getFullYear(),y:x.getFullYear(),m:x.getMonth()}); } return out; }
+  defRange(){ const k='mo:'+this.today().slice(0,7); return this.fyMonths().some(x=>x.key===k)?k:'total'; }
+  rangeOf(r){ const T=this.today(),s=this.state;
+    if(r==='total'){ const ls=s.data.leads.map(l=>l.created).sort(); return [ls[0]||this.add(T,-90),T]; }
+    if(r&&r.indexOf('mo:')===0){ const p=r.slice(3).split('-').map(Number),a=this.iso(new Date(p[0],p[1]-1,1)),b=this.iso(new Date(p[0],p[1],0)); return [a,(a<=T&&b>T)?T:b]; }
+    return [this.add(T,-29),T]; }
+  prevRange(r){ const rg=this.state.range; if(rg==='total') return ['0001-01-01','0001-01-01']; const d=this.parse(r[0]),a=new Date(d.getFullYear(),d.getMonth()-1,1),last=new Date(d.getFullYear(),d.getMonth(),0).getDate(),len=Math.min(this.diff(r[1],r[0])+1,last),as=this.iso(a); return [as,this.add(as,len-1)]; }
+  inR(d,r){ return !!d&&d>=r[0]&&d<=r[1]; }
+  buckets(a,b){ let days=this.diff(b,a)+1; if(days<7){a=this.add(b,-6);days=7;} const n=Math.min(days,12), size=Math.ceil(days/n), out=[]; for(let i=0;i<n;i++){ const x=this.add(a,i*size); if(x>b) break; const y=this.add(x,size-1); out.push([x,y>b?b:y]); } return out; }
