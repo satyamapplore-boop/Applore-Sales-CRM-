@@ -24,14 +24,22 @@ function money(n) {
 }
 function mLabel(k) { const p = String(k).split('-'); return (MONL[(+p[1]) - 1] || '?') + ' ' + p[0]; }
 
-async function requireAdmin(req, sb) {
+async function requireAdmin(req) {
   const h = req.headers['authorization'] || '';
   const token = h.startsWith('Bearer ') ? h.slice(7) : '';
   if (!token) return null;
   try {
+    // Attach the caller's JWT so RLS sees the `authenticated` role. The members
+    // SELECT policy is granted to `authenticated` only (not `anon`), so an
+    // un-scoped anon read would return zero rows and lock out real admins.
+    const sb = createClient(SUPABASE_URL, SUPABASE_ANON, {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { headers: { Authorization: 'Bearer ' + token } }
+    });
     const { data: u, error } = await sb.auth.getUser(token);
     if (error || !u || !u.user) return null;
-    const { data: rows } = await sb.from('members').select('data').eq('email', (u.user.email || '').toLowerCase()).limit(1);
+    const email = (u.user.email || '').toLowerCase();
+    const { data: rows } = await sb.from('members').select('data').eq('email', email).limit(1);
     const m = rows && rows[0] && rows[0].data;
     return m && m.role === 'admin' ? m : null;
   } catch (e) { return null; }
@@ -125,11 +133,7 @@ module.exports = async (req, res) => {
   const key = process.env.GEMINI_API_KEY;
   if (!key) { res.status(500).json({ error: 'AI is not configured (missing GEMINI_API_KEY).' }); return; }
 
-  let sb;
-  try { sb = createClient(SUPABASE_URL, SUPABASE_ANON, { auth: { persistSession: false, autoRefreshToken: false } }); }
-  catch (e) { res.status(500).json({ error: 'Auth backend unavailable.' }); return; }
-
-  const me = await requireAdmin(req, sb);
+  const me = await requireAdmin(req);
   if (!me) { res.status(403).json({ error: 'Admins only. Please sign in as an admin.' }); return; }
 
   let body = req.body;

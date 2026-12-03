@@ -135,6 +135,13 @@
             </div>
             </sc-if>
 
+            <sc-if value="{{ showDmon }}">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:-4px">
+              <span style="font-size:12.5px;font-weight:600;color:#475467">Showing</span>
+              <sc-raw-select value="{{ dmon.key }}" sc-camel-on-change="{{ dmon.onChange }}" style="height:36px;border:1px solid #E5E2EF;border-radius:10px;padding:0 12px;font-size:13px;font-weight:600;background:#fff;min-width:210px;cursor:pointer"><sc-for list="{{ dmon.opts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select>
+            </div>
+            </sc-if>
+
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px">
               <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="9">
                 <button sc-camel-on-click="{{ k.click }}" style="text-align:left;font-size:13.5px;cursor:{{ k.cur }};background:#fff;border:1px solid #ECE9F4;border-radius:16px;padding:15px 16px 12px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:0 1px 2px rgba(40,20,100,.04);transition:transform .15s,box-shadow .15s,border-color .15s" style-hover="transform:translateY(-2px);box-shadow:0 10px 24px rgba(108,63,235,.13);border-color:#D9CCFB">
@@ -967,7 +974,7 @@ class Component extends DCLogic {
     const data=this.emptyData(), T=this.today(), rd=this.lastWd(T);
     if(uid&&!data.members.find(m=>m.id===uid)) uid=null;
     return {uid,email:'',pw:'',showPw:false,loginMode:'login',loginErr:'',sent:false,collapsed:false,view:uid?this.homeView(data.members.find(m=>m.id===uid)):'dashboard',leadId:null,data,
-      range:this.defRange(),cFrom:this.add(T,-29),cTo:T,fRep:'',fSource:'',fStage:'',hideDemo:false,
+      range:this.defRange(),cFrom:this.add(T,-29),cTo:T,fRep:'',fSource:'',fStage:'',hideDemo:false,dMonth:'',bMonth:'',
       q:'',sort:'created',dir:'desc',page:0,tStatus:'',tSource:'',tOwner:'',tPri:'',sel:{},colsOpen:false,
       cols:{contact:true,source:true,owner:true,status:true,priority:true,value:true,last:true,next:true,created:true},
       tFrom:'',tTo:'',tReach:'',tOpen:false,hov:null,acqM:'leads',srcM:'count',pRep:'',pSource:'',pPri:'',pQ:'',dragId:null,dragOver:null,
@@ -1146,13 +1153,21 @@ class Component extends DCLogic {
     const clicks=[()=>this.goLeads({}),()=>this.goLeads({tReach:1}),()=>this.goLeads({tReach:1}),()=>this.goLeads({tReach:2}),()=>this.goLeads({tOpen:true}),()=>this.goLeads({tStatus:'3',tFrom:'',tTo:''}),()=>this.goLeads({})];
     const allLeads=s.data.leads.filter(l=>!l.adminOnly), DK=s.data.leads.filter(l=>l.adminOnly&&l.fromDeals);
     const isWonD=l=>l.dealType==='closed'||l.s===3, isLostD=l=>l.s===4, fy=k=>k>='2026-04'&&k<='2026-12', sumV=a=>a.reduce((x,l)=>x+(l.value||0),0);
-    const wonFY=DK.filter(l=>isWonD(l)&&fy(l.dealMonthKey)), openD=DK.filter(l=>!isWonD(l)&&!isLostD(l));
+    const dmL=k=>{ const p=k.split('-'); return K.monL[+p[1]-1]+' '+p[0]; };
+    let dm=s.dMonth||''; if(dm&&K.bizMonths.indexOf(dm)<0) dm='';
+    const inMon=v=>String(v||'').slice(0,7)===dm;
+    const leadsM=dm?allLeads.filter(l=>inMon(l.created)):allLeads;
+    const meetsM=dm?s.data.meetings.filter(x=>inMon(x.date)):s.data.meetings;
+    const wonSel=dm?DK.filter(l=>isWonD(l)&&l.dealMonthKey===dm):DK.filter(l=>isWonD(l)&&fy(l.dealMonthKey));
+    const openSel=dm?DK.filter(l=>!isWonD(l)&&!isLostD(l)&&l.dealMonthKey===dm):DK.filter(l=>!isWonD(l)&&!isLostD(l));
     const neu={dc:'#667085',dbg:'#F1F0F7',arrow:this.ic.dots,vs:'',spark:'',sparkA:''};
     const kpis=[
-      Object.assign({label:'Total Leads',value:String(allLeads.length),icon:this.ic.leads,delta:'in CRM',cur:'pointer',click:()=>this.go('leads')},neu),
-      Object.assign({label:'Meetings Booked',value:String(s.data.meetings.length),icon:this.ic.meetings,delta:'all time',cur:'pointer',click:()=>this.go('meetings')},neu),
-      Object.assign({label:'Won Sales · 2026',value:this.money(sumV(wonFY)),icon:this.ic.trophy,delta:wonFY.length+' deals',cur:'pointer',click:()=>this.go('business')},neu),
-      Object.assign({label:'Open Pipeline',value:this.money(sumV(openD)),icon:this.ic.rupee,delta:openD.length+' open',cur:'pointer',click:()=>this.go('business')},neu)];
+      Object.assign({label:'Total Leads',value:String(leadsM.length),icon:this.ic.leads,delta:dm?'created '+dmL(dm):'in CRM',cur:'pointer',click:()=>this.go('leads')},neu),
+      Object.assign({label:'Meetings Booked',value:String(meetsM.length),icon:this.ic.meetings,delta:dm?dmL(dm):'all time',cur:'pointer',click:()=>this.go('meetings')},neu),
+      Object.assign({label:dm?('Won Sales · '+dmL(dm)):'Won Sales · 2026',value:this.money(sumV(wonSel)),icon:this.ic.trophy,delta:wonSel.length+' deal'+(wonSel.length===1?'':'s'),cur:'pointer',click:()=>this.go('business')},neu),
+      Object.assign({label:'Open Pipeline',value:this.money(sumV(openSel)),icon:this.ic.rupee,delta:dm?(openSel.length+' open · '+dmL(dm)):(openSel.length+' open'),cur:'pointer',click:()=>this.go('business')},neu)];
+    const dmon={show:true,key:s.dMonth||'',onChange:e=>this.setState({dMonth:e.target.value}),
+      opts:[{v:'',l:'This year · Apr–Dec 2026'}].concat(K.bizMonths.map(k=>({v:k,l:dmL(k)})))};
     const tab=(k,l,key)=>({label:l,bg:s[key]===k?'#fff':'transparent',color:s[key]===k?'#12122B':'#667085',sh:s[key]===k?'0 1px 2px rgba(40,20,100,.12)':'none',set:()=>this.setState({[key]:k})});
     const pr={leads:()=>true,qualified:l=>l.reached>=1,won:()=>true}[s.acqM],isW=s.acqM==='won',src0=isW?base.L.filter(l=>l.s===3&&this.inR(l.wonDate||'',win)):LW;
     const acq=B.map(b=>src0.filter(l=>this.inR(isW?l.wonDate:l.created,b)&&pr(l)).length),acqC=isW?cur.W.length:cur.L.filter(pr).length,acqP=isW?prv.W.length:prv.L.filter(pr).length;
@@ -1177,7 +1192,7 @@ class Component extends DCLogic {
     const rd=this.lastWd(T),sub=s.data.reports.some(x=>x.uid===m.id&&x.date===rd),lgm=s.data.members.filter(x=>x.team==='Lead Generation'&&x.active),nsub=lgm.filter(x=>s.data.reports.some(y=>y.uid===x.id&&y.date===rd)).length;
     const rail=admin?{text:nsub+' of '+lgm.length+' lead generation reports are in for '+this.fmt(rd)+'. Reminders go out at 6:00 PM IST (Mon – Fri).',cta:'Review Daily Reports',go:()=>this.go('reports')}:{text:sub?'Your report for '+this.fmt(rd)+' is submitted. You can still edit it today.':'Submit your sales activity update before 6:00 PM IST (Mon – Fri).',cta:sub?'View / Edit Report':"Submit Today's Report",go:()=>this.go('reports')};
     Object.assign(rail,{tasks,taskCount:fs.length,noTasks:!fs.length,acts:feed,goAct:e=>{if(e&&e.preventDefault)e.preventDefault();this.go('leads');}});
-    return Object.assign({hdr:{title:'Sales CRM',sub:'Track leads, pipeline and team performance',add:true,filters:true},kpis,widgets:w,rail},this.vFilters()); }
+    return Object.assign({hdr:{title:'Sales CRM',sub:'Track leads, pipeline and team performance',add:true,filters:true},kpis,widgets:w,rail,showDmon:true,dmon:dmon},this.vFilters()); }
   completeFu(id){ this.mut((d)=>{ const f=d.fus.find(x=>x.id===id); d.fus=d.fus.map(x=>x.id===id?Object.assign({},x,{status:'Completed'}):x); this.syncNext(d,f.leadId); this.addAct(d,f.leadId,'call',f.type+' follow-up completed: '+f.notes,this.state.uid); },{toast:'Follow-up marked complete'}); clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:''}),2400); }
 
   /* ---------- shell ---------- */
