@@ -1449,9 +1449,7 @@ class Component extends DCLogic {
     ['reachouts','followups','positive','conversations','newLeads','callsBooked','meetingsBooked'].forEach(k=>r[k]=Number(vals[k])||0);
     r.updates=String(vals.updates||vals.notes||'').trim(); r.nextSteps='';
     this.mut(d=>{ d.reports=ex?d.reports.map(x=>x.uid===me.id&&x.date===rf.date?r:x):d.reports.concat([r]); if(!ex) d.members.filter(m=>m.role==='admin').forEach(a=>this.notify(d,a.id,'submitted','Daily report submitted',me.name+' submitted the report for '+this.fmt(rf.date)+'.',{view:'reports'})); },{rf:Object.assign({},rf,{existing:true})});
-    this.say(ex?'Report updated':'Report submitted');
-    if(!ex) this.postReport(me,vals,RF,this.fmtL(rf.date)); }
-  async postReport(me,vals,RF,dateLabel){ try{ const fields=RF.map(f=>({label:f.label,type:f.type,value:(vals[f.key]==null?'':String(vals[f.key]))})); await fetch('/api/report-notify',{method:'POST',headers:await this._authHeaders(),body:JSON.stringify({name:me.name,date:dateLabel,fields})}); }catch(e){} }
+    this.say(ex?'Report updated':'Report submitted'); }
   vRep(){ const me=this.me(),rd=this.lastWd(this.today()); return me.role==='admin'?this.vRepAdmin(rd):this.vRepForm(me,rd); }
   vRepForm(me,rd){ const s=this.state,T=this.today(),d=s.data,rf=s.rf||this.loadRf(me.id,rd),F=(k,l,t,o)=>this.field('rf',k,l,t,o);
     const canEdit=rf.date<=T&&this.diff(rd,rf.date)<=2,lgm=me.team==='Lead Generation';
