@@ -64,6 +64,11 @@ function buildContext(leads, members) {
   const winFocus = deals.filter(d => TARGET_MONTHS.indexOf(d.dealMonthKey) > -1);
   const targetWon = sum(winFocus.filter(won));
 
+  // Clients = companies with WON (closed/booked) revenue, ranked by total won value.
+  const wonByClient = {};
+  wonAll.forEach(d => { const c = d.company || '—'; wonByClient[c] = (wonByClient[c] || 0) + (Number(d.value) || 0); });
+  const topClients = Object.keys(wonByClient).map(c => ({ c, v: wonByClient[c] })).sort((a, b) => b.v - a.v).slice(0, 15);
+
   const bySource = {}, byOwner = {};
   lg.forEach(l => { const s = l.source || 'Unknown'; bySource[s] = (bySource[s] || 0) + 1; const o = memName[l.owner] || 'Unassigned'; byOwner[o] = (byOwner[o] || 0) + 1; });
 
@@ -81,12 +86,15 @@ function buildContext(leads, members) {
     lines.push('- ' + m.month + ' | target ' + (m.target ? money(m.target) : '—') + ' | won ' + money(m.wonValue) + ' (' + m.wonCount + ') | open ' + money(m.openValue) + ' (' + m.openCount + ')');
   });
   lines.push('');
-  lines.push('TOP OPEN DEALS (company | value | stage | owner | status):');
+  lines.push('TOP CLIENTS BY WON / CLOSED (BOOKED) REVENUE — these are actual won clients, use these for "biggest client" / "top client":');
+  topClients.forEach(x => { lines.push('- ' + x.c + ' | ' + money(x.v) + ' won'); });
+  lines.push('');
+  lines.push('BIGGEST OPEN DEALS (still in pipeline — NOT closed, NOT revenue yet) (company | value | stage | owner | status):');
   openAll.sort((a, b) => (b.value || 0) - (a.value || 0)).slice(0, 25).forEach(d => {
     lines.push('- ' + (d.company || '—') + ' | ' + money(d.value) + ' | ' + (STAGES[d.s] || '?') + ' | ' + (memName[d.owner] || '—') + ' | ' + String(d.currentStatus || '').slice(0, 70));
   });
   lines.push('');
-  lines.push('RECENT WON DEALS (company | value | owner):');
+  lines.push('BIGGEST WON (CLOSED) DEALS (company | value | owner):');
   wonAll.sort((a, b) => (b.value || 0) - (a.value || 0)).slice(0, 15).forEach(d => {
     lines.push('- ' + (d.company || '—') + ' | ' + money(d.value) + ' | ' + (memName[d.owner] || '—'));
   });
@@ -149,6 +157,7 @@ module.exports = async (req, res) => {
     'You are DATO, the in-house AI analyst for Applore Technologies\' Sales CRM.',
     'Answer the admin\'s question using ONLY the data snapshot below. Do not invent numbers.',
     'Be concise and direct. Format money in ₹ with Cr/L (e.g. ₹1.26 Cr, ₹25 L). Use short bullet points when listing.',
+    'IMPORTANT definitions: A "client" or "customer" means a company we have actually WON / CLOSED (booked revenue). "Biggest client" / "top client" = highest total WON revenue — use the TOP CLIENTS BY WON REVENUE list, never the open pipeline. An OPEN deal is a prospect still in the pipeline, not a client and not revenue; only call it out when the user explicitly asks about pipeline, prospects or open deals, and always label it clearly as open/not yet closed.',
     'If the data does not contain the answer, say so plainly.',
     '',
     context,
