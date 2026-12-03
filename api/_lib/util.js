@@ -1,15 +1,21 @@
 const { createClient } = require('@supabase/supabase-js');
 const webpush = require('web-push');
 
+// Non-secret config has safe fallbacks (these values are already public in the
+// front-end config.js). SECRETS (service-role key, VAPID private key) must be
+// provided as Vercel environment variables — there is no fallback for them.
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://iqtwgqifqgipgzofpxmc.supabase.co';
+const VAPID_PUBLIC = process.env.VAPID_PUBLIC_KEY || 'BA-dFmJC8IeZ_zU_-_4WmgGioFoys3HKtl2ur85UfCJ4xTNC4kmywZuJjR7kalr3yuqMr__Bx5L74FQwpUKkpkY';
+
 function admin() {
-  return createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
+  return createClient(SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false }
   });
 }
 function initPush() {
   webpush.setVapidDetails(
     process.env.VAPID_SUBJECT || 'mailto:crm@applore.in',
-    process.env.VAPID_PUBLIC_KEY,
+    VAPID_PUBLIC,
     process.env.VAPID_PRIVATE_KEY
   );
   return webpush;

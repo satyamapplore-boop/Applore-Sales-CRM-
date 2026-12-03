@@ -2,204 +2,25 @@
 <html><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none!important}</style>
 <script src="/config.js"></script>
 <script src="/vendor/supabase.js"></script>
-<script src="54283633-89d2-4fb9-b62b-b1a9d47b4779"></script>
+<script src="/assets/dc-runtime.js"></script>
 
 </head>
 <body>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<style>/* cyrillic-ext */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("45effc6f-1812-4258-9535-5a693cf4dd84") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("69c32aa4-8d21-47f3-b746-c916e19835e4") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("d09f09f9-8db4-44ba-9860-48bc9cc43a83") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("4daa7372-5a2a-4803-abe0-68cffc292254") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("45effc6f-1812-4258-9535-5a693cf4dd84") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("69c32aa4-8d21-47f3-b746-c916e19835e4") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("d09f09f9-8db4-44ba-9860-48bc9cc43a83") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("4daa7372-5a2a-4803-abe0-68cffc292254") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("45effc6f-1812-4258-9535-5a693cf4dd84") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("69c32aa4-8d21-47f3-b746-c916e19835e4") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("d09f09f9-8db4-44ba-9860-48bc9cc43a83") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("4daa7372-5a2a-4803-abe0-68cffc292254") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("45effc6f-1812-4258-9535-5a693cf4dd84") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("69c32aa4-8d21-47f3-b746-c916e19835e4") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("d09f09f9-8db4-44ba-9860-48bc9cc43a83") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("4daa7372-5a2a-4803-abe0-68cffc292254") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("45effc6f-1812-4258-9535-5a693cf4dd84") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("69c32aa4-8d21-47f3-b746-c916e19835e4") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("d09f09f9-8db4-44ba-9860-48bc9cc43a83") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("4daa7372-5a2a-4803-abe0-68cffc292254") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-</style>
-<style>*{box-sizing:border-box}body{margin:0;background:#F7F6FB}a{color:#6C3FEB;text-decoration:none}a:hover{color:#5A2FD4}::placeholder{color:#98A2B3}button,select,input,textarea{font-family:inherit;color:#12122B}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#D9D5EA;border-radius:8px;border:2px solid #F7F6FB}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff}a{color:#6C3FEB;text-decoration:none}a:hover{color:#5A2FD4}::placeholder{color:#98A2B3}button,select,input,textarea{font-family:inherit;color:#12122B}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#D9D5EA;border-radius:8px;border:2px solid #fff}</style>
 </helmet>
-<div style="height:100vh;width:100%;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13.5px;color:#12122B;background:#F7F6FB;overflow:hidden">
+<div style="height:100vh;width:100%;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13.5px;color:#12122B;background:#fff;overflow:hidden">
 
 <sc-if value="{{ v.login }}" hint-placeholder-val="{{ false }}">
 <div style="height:100vh;overflow:auto;display:flex;flex-wrap:wrap;background:#fff">
   <div style="flex:0 0 37.3%;min-width:min(100%,400px);display:flex;flex-direction:column;justify-content:center;gap:34px;padding:48px clamp(28px,5.2vw,92px);background:linear-gradient(180deg,#fff,#FBFAFF)">
-    <img src="8ea6645d-0000-4b4b-a3d5-5cbcb26ec839" alt="Applore" style="height:62px;width:auto;align-self:flex-start;margin-left:-6px">
+    <img src="/assets/logo.png" alt="Applore" style="height:62px;width:auto;align-self:flex-start;margin-left:-6px">
     <sc-if value="{{ lg.isLogin }}">
     <form sc-camel-on-submit="{{ lg.submit }}" style="display:flex;flex-direction:column;gap:22px;max-width:460px;width:100%">
       <div><div style="font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.1">Sales CRM</div><div style="color:#667085;margin-top:10px;font-size:16px;line-height:1.5">Leads, pipeline, meetings and daily reports for the Applore sales team.</div></div>
@@ -219,14 +40,14 @@
     </form>
     </sc-if>
   </div>
-  <div style="flex:1 1 420px;min-height:420px;background:#CBD0F2 url(&quot;f7a559a4-5733-4bbc-b958-a11ecf88506f&quot;) left top / cover no-repeat"></div>
+  <div style="flex:1 1 420px;min-height:420px;background:#CBD0F2 url(&quot;/assets/login.jpg&quot;) left top / cover no-repeat"></div>
 </div>
 </sc-if>
 
 <sc-if value="{{ v.app }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;height:100vh">
   <header style="height:64px;flex:none;display:flex;align-items:center;position:relative;z-index:45">
-    <div style="min-width:{{ sideW }}px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px 0 16px;transition:min-width .2s ease"><button sc-camel-on-click="{{ toggleSide }}" title="Show / hide menu" style="width:38px;height:38px;border:none;border-radius:10px;background:{{ sideBtnBg }};color:#344054;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none" style-hover="background:#EFEAFF"><svg width="19" height="19" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ icPanel }}"></path></svg></button><img src="8ea6645d-0000-4b4b-a3d5-5cbcb26ec839" alt="Applore" style="height:32px;width:auto"></div>
+    <div style="min-width:{{ sideW }}px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px 0 16px;transition:min-width .2s ease"><button sc-camel-on-click="{{ toggleSide }}" title="Show / hide menu" style="width:38px;height:38px;border:none;border-radius:10px;background:{{ sideBtnBg }};color:#344054;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none" style-hover="background:#EFEAFF"><svg width="19" height="19" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ icPanel }}"></path></svg></button><img src="/assets/logo.png" alt="Applore" style="height:32px;width:auto"></div>
     <div style="flex:1;display:flex;justify-content:center;padding:0 16px">
       <div style="position:relative;width:min(620px,100%)">
         <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:14px;top:12px"><path d="{{ icSearch }}"></path></svg>
@@ -276,7 +97,7 @@
       </sc-for>
       <div style="flex:1"></div>
       <div style="display:flex;align-items:center;gap:12px;height:48px;padding:0 13px;border:1px solid #ECE9F4;border-radius:12px;background:#fff;color:#344054;white-space:nowrap;text-align:left;overflow:hidden;flex:none">
-        <img src="2ebe1ee6-e479-44c1-b62b-149ab30e5237" alt="" style="height:24px;width:auto;flex:none">
+        <img src="/assets/mark.png" alt="" style="height:24px;width:auto;flex:none">
         <span style="display:{{ lblD }};flex:1;line-height:1.2"><span style="display:block;font-weight:700;font-size:13px">Sales CRM</span><span style="display:block;font-size:11.5px;color:#667085">Applore Technologies</span></span>
         
       </div>
@@ -542,21 +363,77 @@
               <button sc-camel-on-click="{{ pp.add }}" style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;background:#6C3FEB;color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="{{ icPlus }}"></path></svg>Add lead</button>
             </div>
           </div>
-          <div style="display:flex;gap:12px;overflow-x:auto;align-items:flex-start;padding-bottom:14px">
+          <div style="display:flex;gap:18px;overflow-x:auto;align-items:flex-start;padding-bottom:14px">
             <sc-for list="{{ pp.cols }}" as="c" hint-placeholder-count="10">
-              <div sc-camel-on-drag-over="{{ c.onOver }}" sc-camel-on-drop="{{ c.onDrop }}" style="flex:1 0 250px;min-width:250px;max-width:380px;background:{{ c.bg }};border:1.5px dashed {{ c.bd }};border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:140px">
-                <div style="display:flex;align-items:center;gap:8px;padding:2px 4px 4px"><span style="width:9px;height:9px;border-radius:50%;background:{{ c.dot }}"></span><span style="font-weight:700;font-size:13.5px;flex:1">{{ c.name }}</span><span style="font-size:12px;color:#667085;background:#fff;border-radius:999px;padding:1px 8px;font-weight:600">{{ c.count }}</span></div>
-                <div style="font-size:12px;color:#667085;padding:0 4px 4px">{{ c.val }}</div>
+              <div sc-camel-on-drag-over="{{ c.onOver }}" sc-camel-on-drop="{{ c.onDrop }}" style="flex:1 0 272px;min-width:272px;max-width:400px;background:{{ c.bg }};border:1px solid {{ c.bd }};border-top:3px solid {{ c.dot }};border-radius:16px;display:flex;flex-direction:column;height:max(360px,calc(100vh - 236px));overflow:hidden;box-shadow:0 1px 3px rgba(40,20,100,.05)">
+                <div style="background:{{ c.hbg }};padding:12px 14px 10px">
+                  <div style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:50%;background:{{ c.dot }};flex:none"></span><span style="font-weight:700;font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#12122B">{{ c.name }}</span><span style="font-size:12px;color:#475467;background:#fff;border:1px solid rgba(20,18,43,.06);border-radius:999px;padding:1px 9px;font-weight:700;flex:none">{{ c.count }}</span><span style="color:#A7A3BC;font-size:16px;line-height:1;letter-spacing:1px;flex:none">&#8943;</span></div>
+                  <div style="font-size:12px;color:#667085;margin-top:4px;font-weight:600">{{ c.val }}</div>
+                </div>
+                <div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:10px;padding:12px;background:#fff">
                 <sc-for list="{{ c.cards }}" as="k">
-                  <div draggable="true" sc-camel-on-drag-start="{{ k.onDragStart }}" sc-camel-on-drag-end="{{ k.onDragEnd }}" sc-camel-on-click="{{ k.open }}" style="background:#fff;border:1px solid #ECE9F4;border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;cursor:grab;opacity:{{ k.op }};box-shadow:0 1px 2px rgba(40,20,100,.04)" style-hover="border-color:#CDBDF9;box-shadow:0 4px 12px rgba(108,63,235,.12)">
-                    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="min-width:0"><div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ k.company }}</div><div style="font-size:12px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ k.contact }}</div></div><span title="{{ k.pri }} priority" style="flex:none;width:8px;height:8px;border-radius:50%;background:{{ k.pc }};margin-top:5px"></span></div>
-                    <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;color:#5A2FD4">{{ k.value }}</span><span title="{{ k.owner }}" style="font-size:10.5px;font-weight:600;background:#F1F0F7;border-radius:999px;padding:3px 7px;color:#344054">{{ k.ini }}</span></div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:11.5px;color:{{ k.nc }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ k.next }}</span><sc-if value="{{ k.canAdv }}"><button sc-camel-on-click="{{ k.advance }}" title="Move to next stage" style="flex:none;border:none;background:#F5F2FF;color:#5A2FD4;border-radius:6px;width:24px;height:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="13" height="13" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="{{ icChevR }}"></path></svg></button></sc-if></div>
+                  <div draggable="true" sc-camel-on-drag-start="{{ k.onDragStart }}" sc-camel-on-drag-end="{{ k.onDragEnd }}" sc-camel-on-click="{{ k.open }}" style="background:#fff;border:1px solid #ECEAF3;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;cursor:grab;opacity:{{ k.op }};box-shadow:0 1px 2px rgba(40,20,100,.04)" style-hover="border-color:#CDBDF9;box-shadow:0 5px 14px rgba(108,63,235,.12)">
+                    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="font-weight:700;font-size:13.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#12122B">{{ k.company }}</div><div style="flex:none;display:flex;align-items:center;gap:7px"><span title="{{ k.pri }} priority" style="width:8px;height:8px;border-radius:50%;background:{{ k.pc }}"></span><span style="color:#B0AEC0;font-size:15px;line-height:1;letter-spacing:1px">&#8943;</span></div></div>
+                    <div style="font-size:12px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ k.contact }}</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-weight:700;color:#5A2FD4;font-size:13.5px">{{ k.value }}</span><span title="{{ k.owner }}" style="flex:none;width:24px;height:24px;border-radius:50%;background:#F1F0F7;color:#475467;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ k.ini }}</span></div>
                   </div>
                 </sc-for>
-                <sc-if value="{{ c.empty }}"><div style="padding:18px 8px;text-align:center;color:#98A2B3;font-size:12.5px">Drop leads here</div></sc-if>
+                <sc-if value="{{ c.empty }}"><div style="padding:22px 8px;text-align:center;color:#A7A3BC;font-size:12.5px">Drop leads here</div></sc-if>
+                </div>
               </div>
             </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ v.business }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+            <div><div style="font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.15">Business</div><div style="color:#475467;margin-top:3px;font-size:14.5px">Deal pipeline &amp; targets · {{ bz.label }} · viewing {{ bz.monthLabel }}</div></div>
+            <sc-raw-select value="{{ bz.rep }}" sc-camel-on-change="{{ bz.onRep }}" style="height:36px;border:1px solid #E5E2EF;border-radius:10px;padding:0 10px;font-size:12.5px;background:#fff"><sc-for list="{{ bz.reps }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ bz.months }}" as="mo"><button sc-camel-on-click="{{ mo.go }}" style="height:34px;padding:0 14px;border-radius:999px;border:1px solid #E5E2EF;background:{{ mo.bg }};color:{{ mo.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ mo.label }}</button></sc-for>
+          </div>
+          <div style="background:#fff;border:1px solid #ECE9F4;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(40,20,100,.04)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+              <div style="font-weight:700;font-size:15px;color:#12122B">Target · {{ bz.label }}</div>
+              <div style="font-size:13px;color:#475467">Closed <b style="color:#16A34A">{{ bz.closed }}</b> of <b>{{ bz.goal }}</b> · {{ bz.pct }}</div>
+            </div>
+            <div style="height:12px;border-radius:999px;background:#EEF0F4;margin:12px 0 10px;overflow:hidden"><div style="height:100%;width:{{ bz.pctN }}%;background:linear-gradient(90deg,#6C3FEB,#22C3D6);border-radius:999px"></div></div>
+            <div style="font-size:13px;color:#344054;line-height:1.5">{{ bz.coverMsg }}</div>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap">
+            <div style="flex:1 1 200px;background:#fff;border:1px solid #ECE9F4;border-radius:14px;padding:14px 16px"><div style="font-size:12.5px;color:#667085;font-weight:600">Hot pipeline · {{ bz.monthLabel }}</div><div style="font-size:24px;font-weight:800;color:#5A2FD4;margin-top:4px">{{ bz.hotVal }}</div><div style="font-size:12px;color:#98A2B3;margin-top:2px">{{ bz.hotN }} deals being pursued</div></div>
+            <div style="flex:1 1 200px;background:#fff;border:1px solid #ECE9F4;border-radius:14px;padding:14px 16px"><div style="font-size:12.5px;color:#667085;font-weight:600">Closed / won · {{ bz.monthLabel }}</div><div style="font-size:24px;font-weight:800;color:#16A34A;margin-top:4px">{{ bz.wonVal }}</div><div style="font-size:12px;color:#98A2B3;margin-top:2px">{{ bz.wonN }} deals closed</div></div>
+          </div>
+          <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+            <div style="flex:1 1 380px;min-width:0;background:#fff;border:1px solid #ECE9F4;border-radius:16px;padding:16px 18px">
+              <div style="font-weight:700;font-size:14px;color:#12122B;margin-bottom:12px">Hot deals — pursuing, can still close</div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <sc-for list="{{ bz.hot }}" as="k" hint-placeholder-count="6">
+                  <div sc-camel-on-click="{{ k.open }}" style="border:1px solid #ECEAF3;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:6px;cursor:pointer" style-hover="border-color:#CDBDF9;box-shadow:0 5px 14px rgba(108,63,235,.12)">
+                    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="font-weight:700;font-size:13.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#12122B">{{ k.company }}</div><span style="font-weight:700;color:#5A2FD4;font-size:13.5px;flex:none">{{ k.value }}</span></div>
+                    <div style="font-size:12px;color:#667085;line-height:1.4">{{ k.status }}</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:11.5px;color:#98A2B3">{{ k.owner }}</span><span style="font-size:11px;font-weight:700;color:#475467;background:{{ k.sbg }};border-radius:999px;padding:2px 9px">{{ k.stage }}</span></div>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ bz.hotEmpty }}"><div style="padding:20px;text-align:center;color:#A7A3BC;font-size:12.5px">No hot deals for this month.</div></sc-if>
+              </div>
+            </div>
+            <div style="flex:1 1 380px;min-width:0;background:#fff;border:1px solid #ECE9F4;border-radius:16px;padding:16px 18px">
+              <div style="font-weight:700;font-size:14px;color:#12122B;margin-bottom:12px">Closed / won this month</div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <sc-for list="{{ bz.won }}" as="k" hint-placeholder-count="6">
+                  <div sc-camel-on-click="{{ k.open }}" style="border:1px solid #E7F5EC;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:6px;cursor:pointer;background:#F8FEFA" style-hover="border-color:#9BE3B4">
+                    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="font-weight:700;font-size:13.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#12122B">{{ k.company }}</div><span style="font-weight:700;color:#16A34A;font-size:13.5px;flex:none">{{ k.value }}</span></div>
+                    <div style="font-size:12px;color:#667085;line-height:1.4">{{ k.status }}</div>
+                    <div style="font-size:11.5px;color:#98A2B3">{{ k.owner }}</div>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ bz.wonEmpty }}"><div style="padding:20px;text-align:center;color:#A7A3BC;font-size:12.5px">No closed deals recorded this month.</div></sc-if>
+              </div>
+            </div>
           </div>
         </div>
         </sc-if>
@@ -674,20 +551,6 @@
                   </sc-for>
                 </div></div>
               </sc-for>
-              <div style="display:flex;flex-direction:column;gap:10px">
-                <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:14.5px">New lead details <span style="font-weight:500;color:#667085;font-size:12.5px">company, source, who is handling</span></div><button type="button" sc-camel-on-click="{{ rp.addLead }}" style="height:30px;padding:0 12px;border:1px solid #D9CCFB;border-radius:8px;background:#F5F2FF;color:#5A2FD4;font-size:12.5px;font-weight:600;cursor:pointer">+ Add lead</button></div>
-                <sc-for list="{{ rp.leadRows }}" as="r"><div style="display:grid;grid-template-columns:{{ rp.leadCols }};gap:8px;align-items:center">
-                  <sc-for list="{{ r.cells }}" as="f"><div style="min-width:0"><sc-if value="{{ f.isIn }}"><input type="{{ f.type }}" value="{{ f.value }}" sc-camel-on-change="{{ f.onChange }}" placeholder="{{ f.ph }}" style="height:36px;border:1px solid #E5E2EF;border-radius:9px;padding:0 10px;font-size:13px;outline:none;background:#fff;width:100%" style-focus="border-color:#6C3FEB"></sc-if><sc-if value="{{ f.isSel }}"><sc-raw-select value="{{ f.value }}" sc-camel-on-change="{{ f.onChange }}" style="height:36px;border:1px solid #E5E2EF;border-radius:9px;padding:0 6px;font-size:13px;background:#fff;width:100%"><sc-for list="{{ f.opts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select></sc-if></div></sc-for>
-                  <button type="button" sc-camel-on-click="{{ r.remove }}" title="Remove" style="width:34px;height:34px;border:none;border-radius:9px;background:#F1F0F7;cursor:pointer;color:#667085;display:flex;align-items:center;justify-content:center" style-hover="background:#FEE2E2"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="{{ icX }}"></path></svg></button></div></sc-for>
-                <sc-if value="{{ rp.noLeads }}"><div style="font-size:12.5px;color:#98A2B3">No new lead details added.</div></sc-if>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:10px">
-                <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:14.5px">Calls and meetings booked <span style="font-weight:500;color:#667085;font-size:12.5px">company, contact, date and time</span></div><button type="button" sc-camel-on-click="{{ rp.addBooking }}" style="height:30px;padding:0 12px;border:1px solid #D9CCFB;border-radius:8px;background:#F5F2FF;color:#5A2FD4;font-size:12.5px;font-weight:600;cursor:pointer">+ Add booking</button></div>
-                <sc-for list="{{ rp.bookings }}" as="r"><div style="display:grid;grid-template-columns:{{ rp.bookCols }};gap:8px;align-items:center">
-                  <sc-for list="{{ r.cells }}" as="f"><div style="min-width:0"><sc-if value="{{ f.isIn }}"><input type="{{ f.type }}" value="{{ f.value }}" sc-camel-on-change="{{ f.onChange }}" placeholder="{{ f.ph }}" style="height:36px;border:1px solid #E5E2EF;border-radius:9px;padding:0 10px;font-size:13px;outline:none;background:#fff;width:100%" style-focus="border-color:#6C3FEB"></sc-if><sc-if value="{{ f.isSel }}"><sc-raw-select value="{{ f.value }}" sc-camel-on-change="{{ f.onChange }}" style="height:36px;border:1px solid #E5E2EF;border-radius:9px;padding:0 6px;font-size:13px;background:#fff;width:100%"><sc-for list="{{ f.opts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select></sc-if></div></sc-for>
-                  <button type="button" sc-camel-on-click="{{ r.remove }}" title="Remove" style="width:34px;height:34px;border:none;border-radius:9px;background:#F1F0F7;cursor:pointer;color:#667085;display:flex;align-items:center;justify-content:center" style-hover="background:#FEE2E2"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="{{ icX }}"></path></svg></button></div></sc-for>
-                <sc-if value="{{ rp.noBookings }}"><div style="font-size:12.5px;color:#98A2B3">No calls or meetings booked yet.</div></sc-if>
-              </div>
               <sc-for list="{{ rp.bottom }}" as="b">
                 <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px">
                   <sc-for list="{{ b.fields }}" as="f"><label style="grid-column:{{ f.gc }};display:flex;flex-direction:column;gap:5px;min-width:0"><span style="font-size:12px;font-weight:600;color:#475467">{{ f.label }}</span><textarea rows="{{ f.rows }}" value="{{ f.value }}" sc-camel-on-change="{{ f.onChange }}" placeholder="{{ f.ph }}" style="border:1px solid {{ f.bc }};border-radius:10px;padding:8px 10px;font-size:13.5px;outline:none;resize:vertical;width:100%" style-focus="border-color:#6C3FEB;box-shadow:0 0 0 3px #EFEAFF"></textarea></label></sc-for>
@@ -766,6 +629,21 @@
               <form sc-camel-on-submit="{{ st.addSrc }}" style="display:flex;gap:8px"><input value="{{ st.srcNew }}" sc-camel-on-change="{{ st.onSrc }}" placeholder="New source name" style="flex:1;height:36px;border:1px solid #E5E2EF;border-radius:9px;padding:0 10px;font-size:13px;outline:none" style-focus="border-color:#6C3FEB"><button type="submit" style="height:36px;padding:0 16px;border:none;border-radius:9px;background:#6C3FEB;color:#fff;font-size:13px;font-weight:600;cursor:pointer">Add source</button></form>
             </div>
             <div style="background:#fff;border:1px solid #ECE9F4;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(40,20,100,.04)">
+              <div><div style="font-weight:700;font-size:16px">Daily report fields</div><div style="color:#667085;font-size:12.5px;margin-top:2px">Add, remove or reorder the questions in the daily report. Changes apply to everyone — no code needed.</div></div>
+              <sc-for list="{{ st.reportFields }}" as="x"><div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #F4F2FA">
+                <span style="flex:1;font-weight:600;min-width:0">{{ x.label }}</span>
+                <span style="font-size:11px;font-weight:600;color:#5A2FD4;background:#F1ECFE;border-radius:999px;padding:3px 9px;white-space:nowrap">{{ x.typeL }}</span>
+                <button type="button" sc-camel-on-click="{{ x.up }}" title="Move up" style="width:30px;height:30px;border:1px solid #ECE9F4;border-radius:8px;background:#fff;cursor:pointer;color:#667085;font-size:14px">&#8593;</button>
+                <button type="button" sc-camel-on-click="{{ x.down }}" title="Move down" style="width:30px;height:30px;border:1px solid #ECE9F4;border-radius:8px;background:#fff;cursor:pointer;color:#667085;font-size:14px">&#8595;</button>
+                <button type="button" sc-camel-on-click="{{ x.remove }}" title="Remove" style="width:30px;height:30px;border:none;border-radius:8px;background:#F1F0F7;cursor:pointer;color:#667085;display:flex;align-items:center;justify-content:center" style-hover="background:#FEE2E2"><svg width="13" height="13" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="{{ icX }}"></path></svg></button>
+              </div></sc-for>
+              <form sc-camel-on-submit="{{ st.addRf }}" style="display:flex;gap:8px;flex-wrap:wrap">
+                <input value="{{ st.rfLabel }}" sc-camel-on-change="{{ st.onRfLabel }}" placeholder="New field label" style="flex:1 1 150px;min-width:0;height:36px;border:1px solid #E5E2EF;border-radius:9px;padding:0 10px;font-size:13px;outline:none" style-focus="border-color:#6C3FEB">
+                <sc-raw-select value="{{ st.rfType }}" sc-camel-on-change="{{ st.onRfType }}" style="height:36px;border:1px solid #E5E2EF;border-radius:9px;padding:0 8px;font-size:13px;background:#fff"><sc-for list="{{ st.rfTypes }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select>
+                <button type="submit" style="height:36px;padding:0 16px;border:none;border-radius:9px;background:#6C3FEB;color:#fff;font-size:13px;font-weight:600;cursor:pointer">Add field</button>
+              </form>
+            </div>
+            <div style="background:#fff;border:1px solid #ECE9F4;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(40,20,100,.04)">
               <div><div style="font-weight:700;font-size:16px">Pipeline stages</div><div style="color:#667085;font-size:12.5px;margin-top:2px">Used on the board, the leads table and every report.</div></div>
               <sc-for list="{{ st.stages }}" as="x"><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #F4F2FA"><span style="width:10px;height:10px;border-radius:50%;background:{{ x.dot }}"></span><span style="font-weight:600">{{ x.name }}</span></div></sc-for>
             </div>
@@ -822,7 +700,7 @@ class Component extends DCLogic {
     short:['Lead','Meeting','Proposal','Won'],
     dot:['#98A2B3','#8B5CF6','#5A2FD4','#16A34A','#DC2626','#F59E0B'],
     badge:[['#F1F0F7','#475467'],['#EFEAFF','#5A2FD4'],['#EFEAFF','#5A2FD4'],['#DCFCE7','#166534'],['#FEE2E2','#991B1B'],['#FEF3C7','#92400E']],
-    sources:['Lead Generation Team','Referral','RFP / Tender','Consultant','LinkedIn Outreach','Website / Inbound','Email Campaign','Other'],
+    sources:['Lead Gen (LinkedIn)','Referral','RFP / Tender','Other'],
     industries:['SaaS','Healthcare','FinTech','E-commerce','Education','Logistics','Real Estate','Manufacturing','Travel & Hospitality','Media'],
     sizes:['1-10','11-50','51-200','201-500','501-1000','1000+'],
     services:['Mobile App Development','Web Development','AI / ML Solutions','UI/UX Design','Cloud & DevOps','Dedicated Team','E-commerce Platform','Product Strategy'],
@@ -834,7 +712,10 @@ class Component extends DCLogic {
     mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     monL:['January','February','March','April','May','June','July','August','September','October','November','December'],
     pal:['#7C4DFF','#A78BFA','#6AA9FF','#22C3D6','#A5A3B8','#D8D6E4'],
-    nav:[['dashboard','Dashboard','as'],['leads','Leads','asl'],['pipeline','Pipeline','a'],['reports','Daily Reports','asl'],['team','Team','a'],['settings','Settings','a']]
+    nav:[['dashboard','Dashboard','as'],['leads','Leads','asl'],['pipeline','Pipeline','al'],['reports','Daily Reports','asl'],['business','Business','a'],['team','Team','a'],['settings','Settings','a']],
+    bizGoal:12600000, bizLabel:'Nov 2026 – Mar 2027',
+    bizMonths:['2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12','2027-01','2027-02','2027-03'],
+    bizTargetMonths:['2026-11','2026-12','2027-01','2027-02','2027-03']
   };
   ic = {
     dashboard:'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10',
@@ -845,6 +726,7 @@ class Component extends DCLogic {
     meetings:'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M16 2v4 M8 2v4 M3 10h18',
     team:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
     analytics:'M3 3v18h18 M7 16v-5 M12 16V7 M17 16v-8',
+    business:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z M12 11a1 1 0 0 0 0 2 1 1 0 0 0 0-2z',
     settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z',
     bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9 M10.3 21a1.94 1.94 0 0 0 3.4 0',
     search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.3-4.3',
@@ -875,7 +757,15 @@ class Component extends DCLogic {
      The UI/logic above is untouched; this only replaces the data layer:
      seed() -> Supabase load, mut() -> write-through sync, login -> Supabase Auth.
      ====================================================================== */
-  emptyData(){ return {members:[],leads:[],acts:[],fus:[],meetings:[],reports:[],notifs:[],sources:[]}; }
+  defReportFields(){ return [
+    {key:'newLeads',label:'New leads (meetings scheduled)',type:'number'},
+    {key:'reachouts',label:"Today's reachouts",type:'number'},
+    {key:'positive',label:'Positive responses',type:'number'},
+    {key:'meetingsBooked',label:'Meetings booked today',type:'number'},
+    {key:'updates',label:'Notes (optional)',type:'note'}
+  ]; }
+  reportFields(data){ data=data||this.state.data||{}; const f=data.reportFields; return (Array.isArray(f)&&f.length)?f:this.defReportFields(); }
+  emptyData(){ return {members:[],leads:[],acts:[],fus:[],meetings:[],reports:[],notifs:[],sources:[],reportFields:this.defReportFields()}; }
   cfg(){ return window.__CRM_CONFIG||{}; }
   async _supabaseReady(){ for(let i=0;i<200;i++){ if(window.supabase&&window.supabase.createClient) return; await new Promise(r=>setTimeout(r,50)); } throw new Error('supabase-js not loaded'); }
   _urlB64ToUint8(b){ const pad='='.repeat((4-b.length%4)%4),s=(b+pad).replace(/-/g,'+').replace(/_/g,'/'),raw=atob(s),out=new Uint8Array(raw.length); for(let i=0;i<raw.length;i++) out[i]=raw.charCodeAt(i); return out; }
@@ -894,7 +784,7 @@ class Component extends DCLogic {
 
   async loadData(){
     const sb=this.sb, col=r=>((r&&r.data)||[]).map(x=>x.data);
-    const [mem,src,lds,act,fu,mt,rp,nf]=await Promise.all([
+    const [mem,src,lds,act,fu,mt,rp,nf,cfg]=await Promise.all([
       sb.from('members').select('data'),
       sb.from('sources').select('name,ord').order('ord'),
       sb.from('leads').select('data'),
@@ -902,12 +792,14 @@ class Component extends DCLogic {
       sb.from('fus').select('data'),
       sb.from('meetings').select('data'),
       sb.from('reports').select('data'),
-      sb.from('notifs').select('data')
+      sb.from('notifs').select('data'),
+      sb.from('configs').select('id,data')
     ]);
     const err=[mem,src,lds,act,fu,mt,rp,nf].find(r=>r&&r.error);
     if(err) throw err.error;
     const members=col(mem).sort((a,b)=>(parseInt(String(a.id).slice(1),10)||0)-(parseInt(String(b.id).slice(1),10)||0));
-    return {members,leads:col(lds),acts:col(act),fus:col(fu),meetings:col(mt),reports:col(rp),notifs:col(nf),sources:((src&&src.data)||[]).map(x=>x.name)};
+    const crow=((cfg&&cfg.data)||[]).find(x=>x.id==='report'), rfl=crow&&crow.data&&Array.isArray(crow.data.fields)&&crow.data.fields.length?crow.data.fields:this.defReportFields();
+    return {members,leads:col(lds),acts:col(act),fus:col(fu),meetings:col(mt),reports:col(rp),notifs:col(nf),sources:((src&&src.data)||[]).map(x=>x.name),reportFields:rfl};
   }
 
   async _afterAuth(user,isLogin){
@@ -924,6 +816,7 @@ class Component extends DCLogic {
         rpDate:rd,rWeek:rd,rf:this.loadRf(m.id,rd,data),fRep:'',tOwner:'',sel:{}});
       if(this.mainRef.current) this.mainRef.current.scrollTop=0;
       this._registerPush(m);
+      this._startLive();
       if(wantReport){ try{history.replaceState(null,'',location.pathname);}catch(e){} }
     }catch(e){ console.error(e); this.setState({booting:false,loginErr:'Could not load your workspace. Please retry.'}); }
   }
@@ -931,16 +824,49 @@ class Component extends DCLogic {
   async _registerPush(m){
     try{
       if(!('serviceWorker' in navigator)||!('PushManager' in window)||typeof Notification==='undefined') return;
+      if(Notification.permission==='granted'){ return this._doSubscribe(m); }
+      if(Notification.permission==='denied') return;
+      // permission is 'default': the browser only shows the prompt during a real
+      // user gesture, so arm a one-time handler that fires on the member's next
+      // click/tap anywhere in the app, then subscribe.
+      if(this._pushArmed) return; this._pushArmed=true;
+      const handler=async()=>{
+        document.removeEventListener('pointerdown',handler,true);
+        document.removeEventListener('keydown',handler,true);
+        this._pushArmed=false;
+        try{ const perm=await Notification.requestPermission(); if(perm==='granted') await this._doSubscribe(m); }catch(e){}
+      };
+      document.addEventListener('pointerdown',handler,true);
+      document.addEventListener('keydown',handler,true);
+    }catch(e){ /* push is best-effort */ }
+  }
+  async _doSubscribe(m){
+    try{
       const reg=this.swReg||await navigator.serviceWorker.ready;
-      let perm=Notification.permission;
-      if(perm==='default') perm=await Notification.requestPermission();
-      if(perm!=='granted') return;
       const key=this.cfg().VAPID_PUBLIC_KEY; if(!key) return;
       let sub=await reg.pushManager.getSubscription();
       if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:this._urlB64ToUint8(key)});
       const raw=sub.toJSON();
       await this.sb.from('push_subscriptions').upsert({endpoint:raw.endpoint,uid:m.id,keys:raw.keys,user_agent:navigator.userAgent},{onConflict:'endpoint'});
     }catch(e){ /* push is best-effort */ }
+  }
+
+  /* ----- live refresh: pull latest from the server so new reports and
+     notifications appear without a manual page reload ----- */
+  async _refreshData(){
+    if(!this.sb||!this.state.uid) return;
+    if(document.hidden) return;                         // skip when tab not visible
+    if(this._draining||(this._q&&this._q.length)) return; // never clobber un-synced local edits
+    if(this._refreshing) return; this._refreshing=true;
+    try{ const data=await this.loadData(); this.setState({data}); }catch(e){}
+    this._refreshing=false;
+  }
+  _startLive(){
+    if(this._liveOn) return; this._liveOn=true;
+    this._liveTimer=setInterval(()=>this._refreshData(),12000);
+    const onVis=()=>{ if(!document.hidden) this._refreshData(); };
+    document.addEventListener('visibilitychange',onVis);
+    window.addEventListener('focus',onVis);
   }
 
   /* ----- write-through sync: diff each collection by id and persist ----- */
@@ -981,6 +907,11 @@ class Component extends DCLogic {
           if(rm.length){ const {error}=await this.sb.from('sources').delete().in('name',rm); if(error) throw error; }
         }catch(e){ console.error('[sync] sources',e); this.say('Could not save changes to the server.'); }
       }
+      // report field template (admin-configurable)
+      if(before.reportFields!==after.reportFields){
+        try{ const {error}=await this.sb.from('configs').upsert({id:'report',data:{fields:after.reportFields||[]},updated_at:new Date().toISOString()},{onConflict:'id'}); if(error) throw error; }
+        catch(e){ console.error('[sync] configs',e); this.say('Could not save report fields. Admin access is required.'); }
+      }
     }
     this._draining=false;
   }
@@ -999,8 +930,8 @@ class Component extends DCLogic {
       cols:{contact:true,source:true,owner:true,status:true,priority:true,value:true,last:true,next:true,created:true},
       tFrom:'',tTo:'',tReach:'',tOpen:false,hov:null,acqM:'leads',srcM:'count',pRep:'',pSource:'',pPri:'',pQ:'',dragId:null,dragOver:null,
       rTab:'daily',rWeek:rd,rpDate:rd,rpPeriod:'day',rpDetail:null,rf:uid?this.loadRf(uid,rd,data):null,
-      fuOwner:'',showDone:false,mView:'calendar',mMonth:T.slice(0,7),teamSel:null,xfer:'',
-      modal:null,form:{},showErr:false,toast:'',bell:false,menu:false,sq:'',sOpen:false,srcNew:'',booting:true};
+      fuOwner:'',showDone:false,mView:'calendar',mMonth:T.slice(0,7),bMonth:T.slice(0,7),bRep:'',teamSel:null,xfer:'',
+      modal:null,form:{},showErr:false,toast:'',bell:false,menu:false,sq:'',sOpen:false,srcNew:'',rfLabel:'',rfType:'number',booting:true};
   }
 
   /* ---------- dates & formatting ---------- */
@@ -1021,7 +952,7 @@ class Component extends DCLogic {
   minD(a,b){ return a<b?a:b; }
   inR(d,r){ return !!d&&d>=r[0]&&d<=r[1]; }
   fyMonths(){ const d=this.parse(this.today()),y=d.getMonth()>=10?d.getFullYear():d.getFullYear()-1,out=[]; for(let k=0;k<5;k++){ const x=new Date(y,10+k,1); out.push({key:'mo:'+x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'),label:this.K.monL[x.getMonth()]+' '+x.getFullYear(),y:x.getFullYear(),m:x.getMonth()}); } return out; }
-  defRange(){ const k='mo:'+this.today().slice(0,7); return this.fyMonths().some(x=>x.key===k)?k:'total'; }
+  defRange(){ return 'total'; }
   rangeOf(r){ const T=this.today(),s=this.state;
     if(r==='total'){ const ls=s.data.leads.map(l=>l.created).sort(); return [ls[0]||this.add(T,-90),T]; }
     if(r&&r.indexOf('mo:')===0){ const p=r.slice(3).split('-').map(Number),a=this.iso(new Date(p[0],p[1]-1,1)),b=this.iso(new Date(p[0],p[1],0)); return [a,(a<=T&&b>T)?T:b]; }
@@ -1096,14 +1027,15 @@ class Component extends DCLogic {
       if(u.team==='Lead Generation') N(u.id,'reminder','Daily activity report reminder','Please submit your daily sales activity report before the end of the day. Update your calls, connections, follow-ups, leads generated and meetings booked.',22*60,true,{view:'reports'}); });
     return {members,leads,acts,fus,meetings,reports,notifs,sources:K.sources.slice()};
   }
-  loadRf(uid,date,data){ data=data||this.state.data; const ex=data.reports.find(r=>r.uid===uid&&r.date===date),rf={date,existing:!!ex,channel:ex?ex.channel:'LinkedIn',leadRows:ex?ex.leadRows.map(x=>Object.assign({},x)):[],bookings:ex?ex.bookings.map(x=>Object.assign({},x)):[]};
-    ['reachouts','followups','positive','conversations','newLeads','callsBooked','meetingsBooked','updates','nextSteps'].forEach(k=>rf[k]=ex?String(ex[k]===undefined?'':ex[k]):''); return rf; }
+  loadRf(uid,date,data){ data=data||this.state.data; const ex=data.reports.find(r=>r.uid===uid&&r.date===date),rf={date,existing:!!ex};
+    this.reportFields(data).forEach(f=>{ let v=''; if(ex){ v=(ex.vals&&ex.vals[f.key]!=null)?ex.vals[f.key]:(ex[f.key]!=null?ex[f.key]:''); } rf[f.key]=String(v===null||v===undefined?'':v); }); return rf; }
 
   /* ---------- helpers ---------- */
   me(){ return this.state.data.members.find(m=>m.id===this.state.uid); }
   kind(m){ m=m||this.me(); return !m?'':m.role==='admin'?'a':m.team==='Lead Generation'?'l':'s'; }
   homeView(m){ return this.kind(m)==='l'?'reports':'dashboard'; }
   isAdmin(){ const m=this.me(); return !!m&&m.role==='admin'; }
+  isAkshat(){ const m=this.me(); return !!m&&/akshat/i.test((m.email||'')+' '+(m.name||'')); }
   mem(id){ return this.state.data.members.find(m=>m.id===id)||{id:'',name:'Former member',team:'',role:'rep'}; }
   lead(id){ return this.state.data.leads.find(l=>l.id===id); }
   ini(n){ return n.split(' ').map(x=>x[0]).slice(0,2).join(''); }
@@ -1121,7 +1053,7 @@ class Component extends DCLogic {
   login(){ const s=this.state,email=(s.email||'').trim(); if(!email) return this.setState({loginErr:'Enter your work email.'}); if(!s.pw) return this.setState({loginErr:'Enter your password.'}); if(!this.sb) return this.setState({loginErr:'Still connecting to the server, please wait a moment.'}); this.setState({loginErr:'',loginBusy:true}); this.sb.auth.signInWithPassword({email:email.toLowerCase(),password:s.pw}).then(({data,error})=>{ if(error){ this.setState({loginBusy:false,loginErr:/Invalid|credential/i.test(error.message||'')?'Incorrect email or password.':(error.message||'Sign in failed.')}); return; } this.setState({loginBusy:false}); this._afterAuth(data.user,true); }); }
 
   /* ---------- scoping & filters ---------- */
-  scope(){ const s=this.state,m=this.me(); let L=s.data.leads; if(m.role!=='admin') L=L.filter(l=>l.owner===m.id||l.createdBy===m.id); if(s.hideDemo) L=L.filter(l=>!l.seed); return L; }
+  scope(){ const s=this.state,m=this.me(); let L=s.data.leads.filter(l=>!l.adminOnly); if(m.role!=='admin') L=L.filter(l=>l.owner===m.id||l.createdBy===m.id); if(s.hideDemo) L=L.filter(l=>!l.seed); return L; }
   filt(){ const s=this.state,m=this.me(),d=s.data; let L=this.scope(); if(m.role==='admin'&&s.fRep) L=L.filter(l=>l.owner===s.fRep); if(s.fSource) L=L.filter(l=>l.source===s.fSource); if(s.fStage!=='') L=L.filter(l=>String(l.s)===s.fStage);
     const ids=new Set(L.map(l=>l.id)); let R=d.reports; if(m.role!=='admin') R=R.filter(x=>x.uid===m.id); else if(s.fRep) R=R.filter(x=>x.uid===s.fRep);
     return {L,M:d.meetings.filter(x=>ids.has(x.leadId)),F:d.fus.filter(x=>ids.has(x.leadId)),R}; }
@@ -1211,7 +1143,7 @@ class Component extends DCLogic {
     const titles={dashboard:'Dashboard',leads:'Leads',lead:'Lead',pipeline:'Pipeline',activities:'Activities',reports:'Daily Reports',meetings:'Meetings',team:'Team',analytics:'Analytics',settings:'Settings'};
     o.title=titles[s.view];
     o.sideW=s.collapsed?0:244; o.lblD='block'; o.sidePad=s.collapsed?'0':'8px 14px 14px'; o.sideBtnBg=s.collapsed?'#EFEAFF':'transparent'; o.toggleSide=()=>this.setState({collapsed:!s.collapsed});
-    o.nav=K.nav.filter(n=>n[2].indexOf(kd)>-1).map(n=>{ const on=s.view===n[0]||(n[0]==='leads'&&s.view==='lead'); return {label:n[1],icon:this.ic[n[0]],bg:on?'#E9E2FF':'transparent',color:on?'#5A2FD4':'#344054',fw:on?700:500,divider:n[0]==='settings',badge:n[0]==='activities'&&od?String(od):'',dot:n[0]==='reports'&&need,go:()=>this.go(n[0])}; });
+    o.nav=K.nav.filter(n=>n[2].indexOf(kd)>-1&&(n[0]!=='business'||this.isAkshat())).map(n=>{ const on=s.view===n[0]||(n[0]==='leads'&&s.view==='lead'); return {label:n[1],icon:this.ic[n[0]],bg:on?'#E9E2FF':'transparent',color:on?'#5A2FD4':'#344054',fw:on?700:500,divider:n[0]==='settings',badge:n[0]==='activities'&&od?String(od):'',dot:n[0]==='reports'&&need,go:()=>this.go(n[0])}; });
     o.me={name:m.name,ini:this.ini(m.name),role:m.role==='admin'?'Admin':m.title,team:m.team,kd};
     const ns=s.data.notifs.filter(n=>n.to===m.id).sort((a,b)=>b.ts-a.ts), dc={weekly:'#6C3FEB',reminder:'#6C3FEB',followup:'#F59E0B',meeting:'#22C3D6',assign:'#16A34A',missed:'#DC2626',submitted:'#6C3FEB'};
     o.unread=ns.filter(n=>!n.read).length||''; o.bellEmpty=!ns.length;
@@ -1245,7 +1177,7 @@ class Component extends DCLogic {
   vModal(){ const md=this.state.modal; if(!md||!this.modalDef) return {modal:null}; return {modal:this.modalDef(md)}; }
 
   renderVals(){ const s=this.state,m=this.me(),o=this.vShell(); if(!m) return o;
-    const f={dashboard:'vDash',leads:'vLeads',lead:'vLead',pipeline:'vPipe',activities:'vAct',reports:'vRep',meetings:'vMeet',team:'vTeam',analytics:'vAna',settings:'vSet'}[s.view];
+    const f={dashboard:'vDash',leads:'vLeads',lead:'vLead',pipeline:'vPipe',business:'vBiz',activities:'vAct',reports:'vRep',meetings:'vMeet',team:'vTeam',analytics:'vAna',settings:'vSet'}[s.view];
     if(f&&this[f]) Object.assign(o,this[f]());
     Object.assign(o,this.vModal()); o.toast=s.toast; return o; }
   /* ---------- mutations ---------- */
@@ -1271,7 +1203,10 @@ class Component extends DCLogic {
     const cancel=()=>this.setState({modal:null,showErr:false}), lid=md.leadId, L=lid?this.lead(lid):null, close={modal:null,showErr:false};
     const D=(title,sb,cta,fields,onSubmit)=>({title,sub:sb,cta,fields,cancel,onSubmit:sub(onSubmit)});
     switch(md.type){
-      case 'lead': { const edit=!!md.editId; return D(edit?'Edit lead':'Add lead',edit?md.editId:'A lead source is required for every lead.',edit?'Save changes':'Create lead',[F('company','Company name','text',{req:true,span:6}),F('contact','Contact person','text'),F('designation','Designation','text'),F('email','Email','email'),F('phone','Phone number','text'),F('website','Company website','text'),F('industry','Industry','select',{opts:this.so(K.industries)}),F('size','Company size','select',{opts:this.so(K.sizes)}),F('country','Country','text'),F('city','City','text'),F('source','Lead source','select',{req:true,opts:[{v:'',l:'Select source'}].concat(this.so(d.sources))}),F('sourceDetails','Source details','text'),F('owner','Assigned representative','select',{opts:memOpts}),F('value','Estimated deal value (₹)','number'),F('service','Service / product interest','select',{opts:this.so(K.services)}),F('status','Lead status','select',{opts:this.so(K.stages)}),F('priority','Priority','select',{opts:this.so(K.pri)}),F('nextFollowUp','Next follow-up date','date'),F('notes','Notes','textarea',{span:6})],()=>{ if(!f.company.trim()||!f.source) return bad(); this.saveLead(md.editId); }); }
+      case 'lead': { const edit=!!md.editId;
+        const fullFields=[F('company','Company name','text',{req:true,span:6}),F('contact','Contact person','text'),F('designation','Designation','text'),F('email','Email','email'),F('phone','Phone number','text'),F('website','Company website','text'),F('industry','Industry','select',{opts:this.so(K.industries)}),F('size','Company size','select',{opts:this.so(K.sizes)}),F('country','Country','text'),F('city','City','text'),F('source','Lead source','select',{req:true,opts:[{v:'',l:'Select source'}].concat(this.so(d.sources))}),F('sourceDetails','Source details','text'),F('owner','Assigned representative','select',{opts:memOpts}),F('value','Estimated deal value (₹)','number'),F('service','Service / product interest','select',{opts:this.so(K.services)}),F('status','Lead status','select',{opts:this.so(K.stages)}),F('priority','Priority','select',{opts:this.so(K.pri)}),F('nextFollowUp','Next follow-up date','date'),F('notes','Notes','textarea',{span:6})];
+        const addFields=[F('company','Company / person','text',{req:true,span:6}),F('contact','Contact person','text',{span:3}),F('value','Amount (₹)','number',{span:3}),F('source','Lead source','select',{req:true,span:3,opts:[{v:'',l:'Select source'}].concat(this.so(d.sources))}),F('priority','Priority','select',{span:3,opts:this.so(K.pri)}),F('notes','Latest update','textarea',{span:6,rows:2,ph:'Latest status / update on this lead'})];
+        return D(edit?'Edit lead':'Add lead',edit?md.editId:'A lead source is required for every lead.',edit?'Save changes':'Create lead',edit?fullFields:addFields,()=>{ if(!f.company.trim()||!f.source) return bad(); this.saveLead(md.editId); }); }
       case 'note': return D('Add note',L?L.company:'','Save note',[F('text','Note','textarea',{req:true,span:6,rows:4,ph:'What happened? What is next?'})],()=>{ if(!f.text.trim()) return bad(); this.mut(x=>this.addAct(x,lid,'note',f.text.trim(),me.id),close); this.say('Note added'); });
       case 'call': return D('Log activity',L?L.company:'','Save activity',[F('kind','Type','select',{opts:this.so(['Call','Email','LinkedIn','WhatsApp'])}),F('outcome','Outcome','select',{opts:this.so(['Connected','No answer','Left voicemail','Replied','Sent','Not interested'])}),F('notes','Notes','textarea',{span:6,rows:3})],()=>{ this.mut(x=>{ x.leads=x.leads.map(l=>l.id===lid?Object.assign({},l,{lastContacted:T}):l); this.addAct(x,lid,f.kind==='Call'?'call':f.kind==='Email'?'email':'note',f.kind+': '+f.outcome+(f.notes.trim()?'. '+f.notes.trim():''),me.id); },close); this.say('Activity logged'); });
       case 'followup': return D('Schedule follow-up',L?L.company:'Pick a lead and a date','Schedule',[].concat(lid?[]:[F('leadId','Lead','select',{req:true,span:6,opts:leadOpts})],[F('date','Follow-up date','date'),F('time','Time','time'),F('type','Follow-up type','select',{opts:this.so(K.fuTypes)}),F('owner','Assigned employee','select',{opts:memOpts}),F('notes','Notes','textarea',{span:6})]),()=>{ if(!f.leadId||!f.date) return bad(); this.mut(x=>{ x.fus=[{id:'f'+Date.now(),leadId:f.leadId,owner:f.owner,date:f.date,time:f.time,type:f.type,notes:f.notes,status:'Pending'}].concat(x.fus); this.syncNext(x,f.leadId); if(f.owner!==me.id) this.notify(x,f.owner,'followup','Follow-up scheduled',f.type+' follow-up on '+this.fmt(f.date)+' with '+this.lead(f.leadId).company+'.',{view:'leads'}); },close); this.say('Follow-up scheduled'); });
@@ -1344,13 +1279,37 @@ class Component extends DCLogic {
   /* ---------- pipeline board ---------- */
   vPipe(){ const s=this.state,K=this.K,T=this.today(),d=s.data,admin=this.isAdmin(); let L=this.scope(); const q=s.pQ.trim().toLowerCase();
     if(q) L=L.filter(l=>(l.company+l.contact).toLowerCase().includes(q)); if(admin&&s.pRep) L=L.filter(l=>l.owner===s.pRep); if(s.pSource) L=L.filter(l=>l.source===s.pSource); if(s.pPri) L=L.filter(l=>l.priority===s.pPri);
+    const bdcol=['rgba(152,162,179,.55)','rgba(139,92,246,.5)','rgba(90,47,212,.5)','rgba(22,163,74,.5)','rgba(220,38,38,.45)','rgba(245,158,11,.55)'];
     const cols=K.stages.map((n,i)=>{ const cs=L.filter(l=>l.s===i).sort((a,b)=>b.value-a.value),ov=s.dragOver===i;
-      return {name:n,count:cs.length,val:this.money(cs.reduce((a,l)=>a+l.value,0)),dot:K.dot[i],bg:ov?'#EFEAFF':'#F3F1F9',bd:ov?'#6C3FEB':'transparent',
+      return {name:n,count:cs.length,val:this.money(cs.reduce((a,l)=>a+l.value,0)),dot:K.dot[i],hbg:ov?'#EFEAFF':K.badge[i][0],bg:'#fff',bd:ov?'#6C3FEB':'#ECEAF3',
         onOver:e=>{e.preventDefault();if(this.state.dragOver!==i)this.setState({dragOver:i});},onDrop:e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain')||this.state.dragId;this.setState({dragOver:null,dragId:null});if(id)this.moveLead(id,i);},
         empty:!cs.length,cards:cs.map(l=>{ const od=l.nextFollowUp&&l.nextFollowUp<T&&l.s<=2; return {company:l.company,contact:l.contact,value:this.money(l.value),pc:K.priC[l.priority],pri:l.priority,ini:this.ini(this.mem(l.owner).name),owner:this.mem(l.owner).name,next:l.s<=2?'Follow-up '+this.fmt(l.nextFollowUp):l.source,nc:od?'#DC2626':'#667085',op:s.dragId===l.id?.45:1,src:l.source,
           open:()=>this.go('lead',l.id),onDragStart:e=>{e.dataTransfer.setData('text/plain',l.id);e.dataTransfer.effectAllowed='move';this.setState({dragId:l.id});},onDragEnd:()=>this.setState({dragId:null,dragOver:null}),canAdv:l.s<3,advance:e=>{e.stopPropagation();this.moveLead(l.id,l.s+1);}}; })}; });
     return {pp:{q:s.pQ,onQ:e=>this.setState({pQ:e.target.value}),admin,rep:s.pRep,onRep:e=>this.setState({pRep:e.target.value}),reps:[{v:'',l:'All representatives'}].concat(d.members.filter(m=>m.role!=='admin').map(m=>({v:m.id,l:m.name}))),source:s.pSource,onSource:e=>this.setState({pSource:e.target.value}),sources:[{v:'',l:'All sources'}].concat(this.so(d.sources)),pri:s.pPri,onPri:e=>this.setState({pPri:e.target.value}),pris:[{v:'',l:'All priorities'}].concat(this.so(K.pri)),
       total:this.money(L.filter(l=>l.s<=2).reduce((a,l)=>a+l.value,0)),count:L.length,cols,add:()=>this.openModal('lead')}}; }
+  /* ---------- business (admin deal tracker + targets) ---------- */
+  vBiz(){ const s=this.state,K=this.K,d=s.data;
+    const months=K.bizMonths.map(k=>{ const p=k.split('-'); return {key:k,label:K.monL[+p[1]-1]+' '+p[0]}; });
+    let bm=s.bMonth; if(K.bizMonths.indexOf(bm)<0) bm='2026-12';
+    const repF=l=>!s.bRep||l.owner===s.bRep;
+    const deals=d.leads.filter(l=>l.adminOnly&&l.fromDeals&&repF(l));
+    const sum=a=>a.reduce((x,l)=>x+(l.value||0),0);
+    const isWon=l=>l.dealType==='closed'||l.s===3;
+    const md=deals.filter(l=>l.dealMonthKey===bm);
+    const hot=md.filter(l=>l.dealType==='pipeline'&&!isWon(l)).sort((a,b)=>b.value-a.value);
+    const won=md.filter(isWon).sort((a,b)=>b.value-a.value);
+    const winR=deals.filter(l=>K.bizTargetMonths.indexOf(l.dealMonthKey)>-1);
+    const closedToDate=sum(winR.filter(isWon)), hotWin=winR.filter(l=>l.dealType==='pipeline'&&!isWon(l));
+    const goal=K.bizGoal, gap=Math.max(0,goal-closedToDate), pct=Math.min(100,Math.round(closedToDate/goal*100));
+    const card=l=>({company:l.company,value:this.money(l.value),owner:this.mem(l.owner).name,status:l.currentStatus||K.stages[l.s],stage:K.stages[l.s],sbg:(K.badge[l.s]||['#F1F0F7'])[0],open:()=>this.go('lead',l.id)});
+    const cover=gap<=0?('Target met — '+this.money(closedToDate)+' closed against '+this.money(goal)+' for the window.')
+      :('Need '+this.money(gap)+' more to hit '+this.money(goal)+'. '+hotWin.length+' hot deal'+(hotWin.length===1?'':'s')+' worth '+this.money(sum(hotWin))+' are still open across '+K.bizLabel+' — converting '+this.money(gap)+' of that closes the gap.');
+    return {bz:{label:K.bizLabel,monthLabel:(months.find(x=>x.key===bm)||{}).label||bm,
+      months:months.map(x=>({label:x.label,key:x.key,go:()=>this.setState({bMonth:x.key}),bg:x.key===bm?'#6C3FEB':'#fff',fg:x.key===bm?'#fff':'#475467'})),
+      rep:s.bRep,onRep:e=>this.setState({bRep:e.target.value}),reps:[{v:'',l:'All SDRs'}].concat(d.members.filter(m=>m.active).map(m=>({v:m.id,l:m.name}))),
+      goal:this.money(goal),closed:this.money(closedToDate),gap:this.money(gap),pct:pct+'%',pctN:pct,coverMsg:cover,
+      hotVal:this.money(sum(hot)),hotN:hot.length,wonVal:this.money(sum(won)),wonN:won.length,
+      hot:hot.map(card),won:won.map(card),hotEmpty:!hot.length,wonEmpty:!won.length}}; }
   /* ---------- activities (follow-ups) ---------- */
   vAct(){ const s=this.state,K=this.K,T=this.today(),d=s.data,admin=this.isAdmin(),me=this.me();
     const F=d.fus.filter(f=>admin?(!s.fuOwner||f.owner===s.fuOwner):f.owner===me.id), isOpen=f=>f.status==='Pending'||f.status==='Rescheduled';
@@ -1381,8 +1340,12 @@ class Component extends DCLogic {
   dlt(c,pv){ const pct=pv?(c-pv)/pv*100:0,up=pct>=0,flat=!pv||Math.abs(pct)<0.05; return {delta:!pv?'—':(up?'+':'')+Math.round(pct)+'%',dc:flat?'#667085':up?'#16A34A':'#DC2626',arrow:flat?this.ic.dots:up?this.ic.up:this.ic.down}; }
   fmtDT(s){ if(!s) return '—'; const p=s.split('T'); return this.fmt(p[0])+(p[1]?' · '+this.fmtT(p[1]):''); }
   rowSet(list,i,k,v){ this.setState(st=>{ const rf=Object.assign({},st.rf); rf[list]=rf[list].map((x,j)=>j===i?Object.assign({},x,{[k]:v}):x); return {rf}; }); }
-  submitReport(){ const s=this.state,me=this.me(),rf=s.rf,n=k=>Math.max(0,parseInt(rf[k],10)||0),ex=s.data.reports.some(x=>x.uid===me.id&&x.date===rf.date);
-    const r={id:'r'+me.id+rf.date,uid:me.id,date:rf.date,channel:rf.channel,reachouts:n('reachouts'),followups:n('followups'),positive:n('positive'),conversations:n('conversations'),newLeads:Math.max(n('newLeads'),rf.leadRows.filter(x=>x.company.trim()).length),callsBooked:n('callsBooked'),meetingsBooked:n('meetingsBooked'),leadRows:rf.leadRows.filter(x=>x.company.trim()),bookings:rf.bookings.filter(x=>x.company.trim()),updates:(rf.updates||'').trim(),nextSteps:(rf.nextSteps||'').trim(),submittedAt:Date.now()};
+  submitReport(){ const s=this.state,me=this.me(),rf=s.rf,ex=s.data.reports.some(x=>x.uid===me.id&&x.date===rf.date);
+    const RF=this.reportFields(),vals={}; RF.forEach(f=>{ vals[f.key]= f.type==='number'?Math.max(0,parseInt(rf[f.key],10)||0):String(rf[f.key]||'').trim(); });
+    const r={id:'r'+me.id+rf.date,uid:me.id,date:rf.date,vals,submittedAt:Date.now(),channel:'LinkedIn'};
+    // legacy mirror so existing analytics keep working for standard metrics
+    ['reachouts','followups','positive','conversations','newLeads','callsBooked','meetingsBooked'].forEach(k=>r[k]=Number(vals[k])||0);
+    r.updates=String(vals.updates||vals.notes||'').trim(); r.nextSteps='';
     this.mut(d=>{ d.reports=ex?d.reports.map(x=>x.uid===me.id&&x.date===rf.date?r:x):d.reports.concat([r]); if(!ex) d.members.filter(m=>m.role==='admin').forEach(a=>this.notify(d,a.id,'submitted','Daily report submitted',me.name+' submitted the report for '+this.fmt(rf.date)+'.',{view:'reports'})); },{rf:Object.assign({},rf,{existing:true})});
     this.say(ex?'Report updated':'Report submitted'); }
   vRep(){ const me=this.me(),rd=this.lastWd(this.today()); return me.role==='admin'?this.vRepAdmin(rd):this.vRepForm(me,rd); }
@@ -1390,26 +1353,21 @@ class Component extends DCLogic {
     const canEdit=rf.date<=T&&this.diff(rd,rf.date)<=2,lgm=me.team==='Lead Generation';
     const dateF=Object.assign(F('date','Reporting date','date',{span:3}),{onChange:e=>{ if(e.target.value) this.setState({rf:this.loadRf(me.id,e.target.value)}); }});
     const nameF={label:'Employee',type:'text',value:me.name,isIn:true,isSel:false,isTa:false,opts:[],ph:'',bc:'#E5E2EF',rows:1,dis:true,gc:'span 3',onChange:()=>{}};
-    const num=(k,l)=>F(k,l,'number',{span:2,ph:'0'});
-    const outreach=[F('channel','Outreach channel','select',{span:2,opts:this.so(['LinkedIn'])}),num('reachouts','Reachouts today'),num('followups','Follow-ups today'),num('positive','Positive responses'),num('conversations','Active conversations'),num('newLeads','New leads today'),num('callsBooked','Calls booked today'),num('meetingsBooked','Meetings booked today')];
-    const texts=[F('updates','Important updates','textarea',{span:6,rows:3,ph:'Current conversations and status, e.g. awaiting response, connected'}),F('nextSteps','Next steps / pending responses','textarea',{span:6,rows:2})];
-    const inp=(l,i,k,type,ph)=>({isIn:true,isSel:false,type,value:rf[l][i][k]||'',ph:ph||'',opts:[],onChange:e=>this.rowSet(l,i,k,e.target.value)});
-    const sel=(l,i,k,opts)=>({isIn:false,isSel:true,type:'select',value:rf[l][i][k]||opts[0].v,ph:'',opts,onChange:e=>this.rowSet(l,i,k,e.target.value)});
-    const owners=d.members.filter(m=>m.active).map(m=>({v:m.id,l:m.name})),srcs=this.so(d.sources),rm=l=>i=>()=>this.setState(st=>({rf:Object.assign({},st.rf,{[l]:st.rf[l].filter((_,j)=>j!==i)})}));
-    const leadRows=rf.leadRows.map((r,i)=>({cells:[inp('leadRows',i,'company','text','Company'),sel('leadRows',i,'source',srcs),sel('leadRows',i,'owner',owners),sel('leadRows',i,'status',this.so(['New','Responded','Connected','Awaiting response']))],remove:rm('leadRows')(i)}));
-    const bookings=rf.bookings.map((r,i)=>({cells:[sel('bookings',i,'kind',this.so(['Call','Meeting'])),inp('bookings',i,'company','text','Company'),inp('bookings',i,'contact','text','Contact person'),inp('bookings',i,'when','datetime-local')],remove:rm('bookings')(i)}));
+    const RF=this.reportFields(d), numF=RF.filter(f=>f.type==='number');
+    const rval=(x,k)=>{ const v=(x.vals&&x.vals[k]!=null)?x.vals[k]:x[k]; return v==null?0:v; };
+    const shortL=l=>String(l||'').replace(/\s*\(.*?\)\s*/g,'').trim();
+    const outreach=RF.filter(f=>f.type==='number'||f.type==='text').map(f=>F(f.key,f.label,f.type==='number'?'number':'text',{span:3,ph:f.type==='number'?'0':''}));
+    const texts=RF.filter(f=>f.type==='note').map(f=>F(f.key,f.label,'textarea',{span:6,rows:3,ph:'Optional'}));
     const todays=d.reports.some(x=>x.uid===me.id&&x.date===rd);
     const banner=todays?{bg:'#DCFCE7',fg:'#166534',title:'Report submitted for '+this.fmtL(rd),text:'You can still edit it until the end of the next working day.'}:{bg:'#FEF3C7',fg:'#92400E',title:lgm?'Report pending for '+this.fmtL(rd):'No report yet for '+this.fmtL(rd),text:'Submit before 6:00 PM IST, Monday to Friday. You will get a reminder at that time.'};
-    const hist=d.reports.filter(x=>x.uid===me.id).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10).map(x=>{ const ok=x.date<=T&&this.diff(rd,x.date)<=2; return {date:this.fmtL(x.date),sum:x.reachouts+' reachouts · '+x.followups+' follow-ups · '+x.positive+' positive · '+(x.callsBooked+x.meetingsBooked)+' booked',lbl:ok?'Edit':'View',go:()=>{ this.setState({rf:this.loadRf(me.id,x.date)}); if(this.mainRef.current) this.mainRef.current.scrollTop=0; }}; });
+    const hist=d.reports.filter(x=>x.uid===me.id).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10).map(x=>{ const ok=x.date<=T&&this.diff(rd,x.date)<=2; return {date:this.fmtL(x.date),sum:(numF.length?numF.slice(0,4).map(f=>rval(x,f.key)+' '+shortL(f.label).toLowerCase()).join(' · '):'Report submitted'),lbl:ok?'Edit':'View',go:()=>{ this.setState({rf:this.loadRf(me.id,x.date)}); if(this.mainRef.current) this.mainRef.current.scrollTop=0; }}; });
     const wkS=this.add(s.rWeek,-((this.dow(s.rWeek)+6)%7)),wkE=this.add(wkS,4),pS=this.add(wkS,-7),pE=this.add(wkS,-3),mine=d.reports.filter(x=>x.uid===me.id),inw=(x,a,b)=>x.date>=a&&x.date<=b,WR=mine.filter(x=>inw(x,wkS,wkE)),PR=mine.filter(x=>inw(x,pS,pE)),SS=(rs,k)=>rs.reduce((a,x)=>a+x[k],0);
     const wdef=[['Reachouts',SS(WR,'reachouts'),SS(PR,'reachouts')],['Follow-ups',SS(WR,'followups'),SS(PR,'followups')],['Positive responses',SS(WR,'positive'),SS(PR,'positive')],['Active conversations',SS(WR,'conversations'),SS(PR,'conversations')],['New leads',SS(WR,'newLeads'),SS(PR,'newLeads')],['Calls & meetings booked',SS(WR,'callsBooked')+SS(WR,'meetingsBooked'),SS(PR,'callsBooked')+SS(PR,'meetingsBooked')]];
     const wkpis=wdef.map(x=>{ const g=this.dlt(x[1],x[2]); return {label:x[0],value:String(x[1]),delta:g.delta,arrow:g.arrow,dc:g.dc,dbg:g.dc==='#16A34A'?'#DCFCE7':g.dc==='#DC2626'?'#FEE2E2':'#F1F0F7'}; });
     const wdays=[0,1,2,3,4].map(i=>{ const dt=this.add(wkS,i),r=WR.find(x=>x.date===dt),fut=dt>T,st=r?'Submitted':fut?'Upcoming':'Missed'; return {day:this.fmtL(dt),a:r?r.reachouts:'—',b:r?r.followups:'—',c:r?r.positive:'—',e:r?r.conversations:'—',f:r?r.newLeads:'—',g:r?r.callsBooked+r.meetingsBooked:'—',st,bg:r?'#DCFCE7':fut?'#F1F0F7':'#FEE2E2',fg:r?'#15803D':fut?'#475467':'#991B1B',open:()=>this.setState({rTab:'daily',rf:this.loadRf(me.id,dt)})}; });
     const wnotes=WR.filter(x=>x.updates||x.nextSteps).sort((a,b)=>a.date.localeCompare(b.date)).map(x=>({day:this.fmtL(x.date),upd:x.updates||'—',nxt:x.nextSteps||'—'}));
     const tab=(k,l)=>({label:l,bg:s.rTab===k?'#fff':'transparent',color:s.rTab===k?'#12122B':'#667085',sh:s.rTab===k?'0 1px 2px rgba(40,20,100,.12)':'none',set:()=>this.setState({rTab:k})});
-    return {rp:{tabs:[tab('daily','Daily report'),tab('weekly','Weekly report')],isDaily:s.rTab==='daily',isWeekly:s.rTab==='weekly',wk:{label:this.fmt(wkS)+' – '+this.fmt(wkE),note:WR.length+' of 5 reports submitted · calculated automatically from your daily reports',kpis:wkpis,days:wdays,notes:wnotes,noNotes:!wnotes.length,prev:()=>this.setState({rWeek:this.add(wkS,-7)}),next:()=>this.setState({rWeek:wkS>=this.lastWd(T)||this.add(wkS,7)>T?s.rWeek:this.add(wkS,7)})},banner,top:[{title:'',fields:[dateF,nameF]},{title:'Outreach and pipeline',fields:outreach}],bottom:[{title:'Notes',fields:texts}],leadRows,bookings,noLeads:!leadRows.length,noBookings:!bookings.length,
-      addLead:()=>this.setState(st=>({rf:Object.assign({},st.rf,{leadRows:st.rf.leadRows.concat([{company:'',source:d.sources[0],owner:me.id,status:'New'}])})})),addBooking:()=>this.setState(st=>({rf:Object.assign({},st.rf,{bookings:st.rf.bookings.concat([{kind:'Meeting',company:'',contact:'',when:T+'T11:00'}])})})),
-      leadCols:'minmax(0,1.5fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 34px',bookCols:'minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1.3fr) 34px',
+    return {rp:{tabs:[tab('daily','Daily report'),tab('weekly','Weekly report')],isDaily:s.rTab==='daily',isWeekly:s.rTab==='weekly',wk:{label:this.fmt(wkS)+' – '+this.fmt(wkE),note:WR.length+' of 5 reports submitted · calculated automatically from your daily reports',kpis:wkpis,days:wdays,notes:wnotes,noNotes:!wnotes.length,prev:()=>this.setState({rWeek:this.add(wkS,-7)}),next:()=>this.setState({rWeek:wkS>=this.lastWd(T)||this.add(wkS,7)>T?s.rWeek:this.add(wkS,7)})},banner,top:[{title:'',fields:[dateF,nameF]},{title:"Today's report",fields:outreach}],bottom:[{title:'Notes',fields:texts}],
       existing:rf.existing,canEdit,cta:rf.existing?'Update report':'Submit report',lockMsg:canEdit?'':'This report is locked. Reports can be edited for up to two working days.',hist,onSubmit:e=>{e.preventDefault();if(!canEdit)return;if(!rf.date)return this.setState({showErr:true});this.submitReport();}}}; }
   vRepAdmin(rd){ const s=this.state,K=this.K,T=this.today(),d=s.data,d0=s.rpDate,per=s.rpPeriod;
     let r; if(per==='day') r=[d0,d0]; else if(per==='week'){ const a=this.add(d0,-((this.dow(d0)+6)%7)); r=[a,this.minD(this.add(a,6),T)]; } else { const ym=d0.split('-').map(Number),a=d0.slice(0,8)+'01'; r=[a,this.minD(this.add(a,new Date(ym[0],ym[1],0).getDate()-1),T)]; }
@@ -1437,9 +1395,10 @@ class Component extends DCLogic {
     const seg=(k,l)=>({label:l,bg:per===k?'#fff':'transparent',color:per===k?'#12122B':'#667085',sh:per===k?'0 1px 2px rgba(40,20,100,.1)':'none',set:()=>this.setState({rpPeriod:k})});
     const step=k=>this.setState({rpDate:per==='day'?this.lastWd(this.add(d0,k)):per==='week'?this.add(d0,7*k):this.add(d0,31*k).slice(0,8)+'01'<=T?this.add(d0,31*k):d0});
     let drawer=null; if(s.rpDetail){ const u=this.mem(s.rpDetail),rs=d.reports.filter(x=>x.uid===u.id&&inr(x,r)).sort((a,b)=>b.date.localeCompare(a.date)),kv=(k,v)=>({k,v});
-      drawer={name:u.name,sub:u.title+' · '+(per==='day'?this.fmtL(d0):this.fmt(r[0])+' – '+this.fmt(r[1])),close:()=>this.setState({rpDetail:null}),none:!rs.length,sum:[kv('Reachouts',S(rs,'reachouts')),kv('Follow-ups',S(rs,'followups')),kv('Positive',S(rs,'positive')),kv('New leads',S(rs,'newLeads')),kv('Calls booked',S(rs,'callsBooked')),kv('Meetings booked',S(rs,'meetingsBooked'))],
-        reports:rs.map(x=>({date:this.fmtL(x.date)+' · submitted '+this.ago(x.submittedAt),grid:[kv('Channel',x.channel),kv('Reachouts',x.reachouts),kv('Follow-ups',x.followups),kv('Positive responses',x.positive),kv('Active conversations',x.conversations),kv('New leads',x.newLeads),kv('Calls booked',x.callsBooked),kv('Meetings booked',x.meetingsBooked)],
-          leads:x.leadRows.map(l=>({t:l.company,m:l.source+' · '+this.mem(l.owner).name+' · '+l.status})),hasLeads:x.leadRows.length>0,books:x.bookings.map(b=>({t:b.kind+': '+b.company,m:b.contact+' · '+this.fmtDT(b.when)})),hasBooks:x.bookings.length>0,upd:x.updates||'—',nxt:x.nextSteps||'—'}))}; }
+      const RF=this.reportFields(d),numF=RF.filter(f=>f.type==='number'),noteF=RF.filter(f=>f.type!=='number'),rval=(x,k)=>{const v=(x.vals&&x.vals[k]!=null)?x.vals[k]:x[k];return v==null?0:v;},rtext=(x,k)=>{const v=(x.vals&&x.vals[k]!=null)?x.vals[k]:x[k];return v==null?'':String(v);},sSum=k=>rs.reduce((a,x)=>a+(Number(rval(x,k))||0),0);
+      drawer={name:u.name,sub:u.title+' · '+(per==='day'?this.fmtL(d0):this.fmt(r[0])+' – '+this.fmt(r[1])),close:()=>this.setState({rpDetail:null}),none:!rs.length,sum:numF.map(f=>kv(f.label,sSum(f.key))),
+        reports:rs.map(x=>({date:this.fmtL(x.date)+' · submitted '+this.ago(x.submittedAt),grid:numF.map(f=>kv(f.label,rval(x,f.key))),
+          leads:[],hasLeads:false,books:[],hasBooks:false,upd:(noteF.map(f=>rtext(x,f.key).trim()).filter(Boolean).join(' · '))||'—',nxt:'—'}))}; }
     return {hdr:{title:'Daily Reports',sub:R.length+' of '+exp+' expected reports submitted '+lab+' · '+comp+'% compliance',filters:false,add:false,rp:true,seg:[seg('day','Daily'),seg('week','Weekly'),seg('month','Monthly')],date:d0,onDate:e=>{ if(e.target.value) this.setState({rpDate:e.target.value}); },prev:()=>step(-1),next:()=>step(1)},kpis,widgets:w,drawer}; }
 
   /* ---------- team ---------- */
@@ -1477,13 +1436,20 @@ class Component extends DCLogic {
       this.W({col:'1 / -1',title:'Employee Performance',sub:'Selected period',isTable:true,first:'Employee',head:['Leads','Reachouts','Follow-ups','Response rate','Task follow-up %','Meetings','Won'],tcols:'1.5fr repeat(7,minmax(0,1fr))',trs})];
     return Object.assign({hdr:{title:'Analytics',sub:'Conversion, activity and revenue metrics for the selected period',filters:true,add:false},kpis,widgets:w},this.vFilters()); }
 
-  /* ---------- settings ---------- */
+  /* ---------- settings: admin-configurable daily report fields ---------- */
+  _addRf(){ const s=this.state,label=(s.rfLabel||'').trim(),type=s.rfType||'number'; if(!label) return this.say('Enter a field label');
+    const base=label.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'field';
+    this.mut(d=>{ const cur=this.reportFields(d).slice(); let key=base,n=2; while(cur.some(f=>f.key===key)) key=base+'_'+(n++); cur.push({key,label,type}); d.reportFields=cur; },{rfLabel:'',rfType:'number'}); this.say('Field added'); }
+  _removeRf(i){ this.mut(d=>{ const cur=this.reportFields(d).slice(); if(cur.length<=1) return; cur.splice(i,1); d.reportFields=cur; }); }
+  _moveRf(i,dir){ this.mut(d=>{ const cur=this.reportFields(d).slice(),j=i+dir; if(j<0||j>=cur.length) return; const t=cur[i]; cur[i]=cur[j]; cur[j]=t; d.reportFields=cur; }); }
   vSet(){ const s=this.state,K=this.K,T=this.today(),d=s.data,rd=this.lastWd(T),lg=d.members.filter(m=>m.team==='Lead Generation'&&m.active);
     const custom=d.sources.filter(x=>K.sources.indexOf(x)<0);
     const send=()=>{ const pend=lg.filter(m=>!d.reports.some(x=>x.uid===m.id&&x.date===rd)); this.mut(x=>{ pend.forEach(m=>this.notify(x,m.id,'reminder','Daily activity report reminder','Please submit your daily sales activity report before the end of the day. Update your calls, connections, follow-ups, leads generated and meetings booked.',{view:'reports'})); }); this.say(pend.length?'Reminder sent to '+pend.length+' team member'+(pend.length===1?'':'s'):'Everyone has already submitted'); };
     const tg=(on,fn)=>({bg:on?'#6C3FEB':'#D0D5DD',knob:on?'18px':'2px',fn});
     return {st:{sources:d.sources.map(x=>({name:x,custom:custom.indexOf(x)>-1,remove:()=>this.mut(y=>{y.sources=y.sources.filter(z=>z!==x);})})),srcNew:s.srcNew,onSrc:e=>this.setState({srcNew:e.target.value}),addSrc:e=>{ e.preventDefault(); const v=s.srcNew.trim(); if(!v) return; if(d.sources.some(x=>x.toLowerCase()===v.toLowerCase())) return this.say('That source already exists'); this.mut(y=>{y.sources=y.sources.concat([v]);},{srcNew:''}); this.say('Source added'); },
       stages:K.stages.map((x,i)=>({name:x,dot:K.dot[i],n:i+1})),
+      reportFields:this.reportFields(d).map((f,i,arr)=>({label:f.label,typeL:f.type==='number'?'Number':f.type==='text'?'Text':'Note',canUp:i>0,canDown:i<arr.length-1,up:()=>this._moveRf(i,-1),down:()=>this._moveRf(i,1),remove:()=>this._removeRf(i)})),
+      rfLabel:s.rfLabel,rfType:s.rfType||'number',rfTypes:[{v:'number',l:'Number'},{v:'text',l:'Short text'},{v:'note',l:'Note (long text)'}],onRfLabel:e=>this.setState({rfLabel:e.target.value}),onRfType:e=>this.setState({rfType:e.target.value}),addRf:e=>{e.preventDefault();this._addRf();},
       rem:[{k:'Daily report reminder',v:'6:00 PM IST, Monday to Friday'},{k:'Weekly report notification',v:'Friday, 6:00 PM IST'},{k:'Eligible',v:'Lead Generation team · '+lg.length+' active'},{k:'Delivery',v:'In-app notification'},{k:'Next channels',v:'Email and Slack (planned)'}],send,
       cron:'{ "path": "/api/cron/daily-reminder",  "schedule": "30 12 * * 1-5" }\n{ "path": "/api/cron/weekly-report",   "schedule": "30 12 * * 5" }',cronNote:'12:30 UTC equals 6:00 PM IST. Both endpoints check the Authorization: Bearer CRON_SECRET header before sending.',sendWeekly:()=>{ const to=d.members.filter(m=>m.active); this.mut(x=>{ to.forEach(m=>this.notify(x,m.id,'weekly',m.role==='admin'?'Weekly team report is ready':'Your weekly report is ready','The weekly summary for '+this.fmt(this.add(rd,-((this.dow(rd)+6)%7)))+' – '+this.fmt(rd)+' is calculated from the daily reports.',{view:'reports',tab:'weekly'})); }); this.say('Weekly report notification sent to '+to.length+' people'); },
       hide:tg(s.hideDemo),toggleHide:()=>this.setState({hideDemo:!s.hideDemo}),reset:()=>{ this.setState({data:this.seed(),sel:{}}); this.say('Sample data restored'); },sampleCount:d.leads.filter(l=>l.seed).length,ownCount:d.leads.filter(l=>!l.seed).length}}; }
