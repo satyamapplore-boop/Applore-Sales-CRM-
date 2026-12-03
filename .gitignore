@@ -6,3 +6,7 @@ scripts/seed.err
 .env.local
 .vercel
 scripts/
+
+# Data import / dump files — contain CRM data, never commit
+*.sql
+import-crm-data.sql
