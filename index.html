@@ -1360,18 +1360,20 @@ class Component extends DCLogic {
   vBiz(){ const s=this.state,K=this.K,d=s.data;
     const short=k=>{ const p=k.split('-'); return K.mon[+p[1]-1]+" '"+p[0].slice(2); };
     const mlab=k=>{ const p=k.split('-'); return K.monL[+p[1]-1]+' '+p[0]; };
-    let bm=s.bMonth; if(K.bizMonths.indexOf(bm)<0) bm=K.bizMonths[K.bizMonths.length-1];
+    let bm=s.bMonth||'all'; const isAll=(bm==='all'); if(!isAll&&K.bizMonths.indexOf(bm)<0) bm=K.bizMonths[K.bizMonths.length-1];
     const repF=l=>!s.bRep||l.owner===s.bRep;
+    const inWin=l=>K.bizMonths.indexOf(l.dealMonthKey)>-1;
     const deals=d.leads.filter(l=>l.adminOnly&&l.fromDeals&&repF(l));
     const sum=a=>a.reduce((x,l)=>x+(l.value||0),0);
     const isWon=l=>l.dealType==='closed'||l.s===3, isLost=l=>l.s===4;
-    const md=deals.filter(l=>l.dealMonthKey===bm);
+    const md=isAll?deals.filter(inWin):deals.filter(l=>l.dealMonthKey===bm);
     const wonM=md.filter(isWon), openM=md.filter(l=>!isWon(l)&&!isLost(l));
     const pursue=openM.filter(l=>l.s<=1).sort((a,b)=>b.value-a.value);
     const canClose=openM.filter(l=>l.s===2).sort((a,b)=>b.value-a.value);
     const closed=wonM.sort((a,b)=>b.value-a.value);
-    const monthTarget=K.bizTargetMonths.indexOf(bm)>-1?Math.round(K.bizGoal/K.bizTargetMonths.length):0;
-    const tgtPct=monthTarget?Math.min(100,Math.round(sum(wonM)/monthTarget*100)):0;
+    const tgtWonM=isAll?deals.filter(l=>isWon(l)&&K.bizTargetMonths.indexOf(l.dealMonthKey)>-1):wonM;
+    const monthTarget=isAll?K.bizGoal:(K.bizTargetMonths.indexOf(bm)>-1?Math.round(K.bizGoal/K.bizTargetMonths.length):0);
+    const tgtPct=monthTarget?Math.min(100,Math.round(sum(tgtWonM)/monthTarget*100)):0;
     const bdg=i=>K.badge[i]||['#F1F0F7','#475467'];
     const card=col=>l=>({id:l.id,company:l.company||'—',value:this.money(l.value),owner:this.mem(l.owner).name,
       status:l.currentStatus||'',hasStatus:!!l.currentStatus,stage:K.stages[l.s]||'—',sbg:bdg(l.s)[0],sfg:bdg(l.s)[1],
@@ -1388,14 +1390,15 @@ class Component extends DCLogic {
       mkcol('pursue','Pursue','Early stage — keep working','#6C3FEB',pursue.map(card(0)),1),
       mkcol('canclose','Can Close','In proposal / contract — near closing','#F59E0B',canClose.map(card(1)),2),
       mkcol('closed','Closed / Won','Won this month','#16A34A',closed.map(card(2)),3)];
-    return {bz:{windowLabel:K.bizLabel,monthLabel:mlab(bm),
-      monthKey:bm,onMonth:e=>this.setState({bMonth:e.target.value}),monthOpts:K.bizMonths.map(k=>({v:k,l:mlab(k)})),
+    const mlabel=isAll?'All months':mlab(bm);
+    return {bz:{windowLabel:K.bizLabel,monthLabel:mlabel,
+      monthKey:isAll?'all':bm,onMonth:e=>this.setState({bMonth:e.target.value}),monthOpts:[{v:'all',l:'All months · Total'}].concat(K.bizMonths.map(k=>({v:k,l:mlab(k)}))),
       rep:s.bRep,onRep:e=>this.setState({bRep:e.target.value}),reps:[{v:'',l:'All owners'}].concat(d.members.filter(m=>m.active).map(m=>({v:m.id,l:m.name}))),
-      hasTarget:!!monthTarget,target:monthTarget?this.money(monthTarget):'—',targetWon:this.money(sum(wonM)),tgtPct:tgtPct+'%',tgtPctN:tgtPct,
+      hasTarget:!!monthTarget,target:monthTarget?this.money(monthTarget):'—',targetWon:this.money(sum(tgtWonM)),tgtPct:tgtPct+'%',tgtPctN:tgtPct,
       kpis:[
-        {label:'Target · '+mlab(bm),value:monthTarget?this.money(monthTarget):'—',sub:monthTarget?('Won '+this.money(sum(wonM))+' · '+tgtPct+'%'):'No monthly target set',color:'#5A2FD4'},
-        {label:'Closed / Won',value:this.money(sum(wonM)),sub:wonM.length+' deal'+(wonM.length===1?'':'s')+' won',color:'#16A34A'},
-        {label:'Open pipeline',value:this.money(sum(openM)),sub:openM.length+' deal'+(openM.length===1?'':'s')+' in play',color:'#6C3FEB'}],
+        {label:isAll?'Target · Nov–Mar':('Target · '+mlab(bm)),value:monthTarget?this.money(monthTarget):'—',sub:monthTarget?('Won '+this.money(sum(tgtWonM))+' · '+tgtPct+'%'):'No monthly target set',color:'#5A2FD4'},
+        {label:isAll?'Closed / Won · total':'Closed / Won',value:this.money(sum(wonM)),sub:wonM.length+' deal'+(wonM.length===1?'':'s')+' won',color:'#16A34A'},
+        {label:isAll?'Open pipeline · total':'Open pipeline',value:this.money(sum(openM)),sub:openM.length+' deal'+(openM.length===1?'':'s')+' in play',color:'#6C3FEB'}],
       cols:cols}}; }
   /* ---------- DATO (floating AI assistant) ---------- */
   datoVals(){ const s=this.state;
