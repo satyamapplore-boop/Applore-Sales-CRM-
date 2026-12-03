@@ -108,21 +108,6 @@
     <main ref="{{ mainRef }}" style="flex:1;min-width:0;overflow:auto;padding:8px 28px 56px 14px">
       <div style="max-width:1620px;margin:0 auto">
 
-        <sc-if value="{{ hasDeals }}">
-        <div style="margin-bottom:16px">
-          <div style="font-size:12px;font-weight:700;color:#98A2B3;text-transform:uppercase;letter-spacing:.06em;margin:2px 2px 8px">Sales deals · company-wide</div>
-          <div style="display:flex;gap:14px;flex-wrap:wrap">
-            <sc-for list="{{ dealStrip }}" as="k" hint-placeholder-count="3">
-              <button sc-camel-on-click="{{ k.go }}" style="flex:1 1 220px;text-align:left;background:#fff;border:1px solid #ECE9F4;border-radius:14px;padding:14px 16px;cursor:pointer" style-hover="border-color:#CDBDF9;box-shadow:0 5px 14px rgba(108,63,235,.1)">
-                <div style="font-size:12.5px;color:#667085;font-weight:600">{{ k.label }}</div>
-                <div style="font-size:24px;font-weight:800;margin-top:4px;color:{{ k.color }}">{{ k.value }}</div>
-                <div style="font-size:12px;color:#98A2B3;margin-top:2px">{{ k.sub }}</div>
-              </button>
-            </sc-for>
-          </div>
-        </div>
-        </sc-if>
-
         <sc-if value="{{ v.insights }}">
         <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start">
           <div style="flex:1 1 640px;min-width:0;display:flex;flex-direction:column;gap:18px">
@@ -407,8 +392,9 @@
             <div><div style="font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.15">Business</div><div style="color:#475467;margin-top:3px;font-size:14.5px">Sales deals &amp; targets · {{ bz.windowLabel }} · viewing {{ bz.monthLabel }}</div></div>
             <sc-raw-select value="{{ bz.rep }}" sc-camel-on-change="{{ bz.onRep }}" style="height:36px;border:1px solid #E5E2EF;border-radius:10px;padding:0 10px;font-size:12.5px;background:#fff"><sc-for list="{{ bz.reps }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <sc-for list="{{ bz.months }}" as="mo"><button sc-camel-on-click="{{ mo.go }}" style="height:34px;padding:0 15px;border-radius:999px;border:1px solid {{ mo.bd }};background:{{ mo.bg }};color:{{ mo.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ mo.label }}</button></sc-for>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-size:12.5px;font-weight:600;color:#475467">Month</span>
+            <sc-raw-select value="{{ bz.monthKey }}" sc-camel-on-change="{{ bz.onMonth }}" style="height:38px;border:1px solid #E5E2EF;border-radius:10px;padding:0 12px;font-size:13.5px;font-weight:600;background:#fff;min-width:170px"><sc-for list="{{ bz.monthOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select>
           </div>
           <div style="display:flex;gap:14px;flex-wrap:wrap">
             <sc-for list="{{ bz.kpis }}" as="k" hint-placeholder-count="3">
@@ -458,31 +444,6 @@
         </div>
         </sc-if>
 
-        <sc-if value="{{ v.ai }}">
-        <div style="display:flex;flex-direction:column;gap:16px;height:calc(100vh - 128px)">
-          <div><div style="font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.15;display:flex;align-items:center;gap:10px"><span style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#6C3FEB,#22C3D6);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ icAi }}"></path></svg></span>DATO</div><div style="color:#475467;margin-top:3px;font-size:14.5px">Your AI analyst — ask anything about leads, deals, revenue or targets in plain language.</div></div>
-          <div ref="{{ aiRef }}" style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px 2px">
-            <sc-if value="{{ ai.empty }}">
-              <div style="margin:auto;text-align:center;max-width:540px;color:#667085">
-                <div style="font-size:15px;font-weight:600;color:#344054;margin-bottom:12px">Try asking DATO…</div>
-                <div style="display:flex;flex-direction:column;gap:8px">
-                  <sc-for list="{{ ai.suggest }}" as="sg"><button sc-camel-on-click="{{ sg.go }}" style="text-align:left;border:1px solid #ECE9F4;background:#fff;border-radius:11px;padding:11px 14px;font-size:13.5px;color:#344054;cursor:pointer" style-hover="border-color:#CDBDF9;background:#FAF8FF">{{ sg.q }}</button></sc-for>
-                </div>
-              </div>
-            </sc-if>
-            <sc-for list="{{ ai.msgs }}" as="m" hint-placeholder-count="0">
-              <div style="display:flex;justify-content:{{ m.align }}">
-                <div style="max-width:min(760px,86%);white-space:pre-wrap;line-height:1.5;font-size:14px;border-radius:14px;padding:11px 15px;background:{{ m.bg }};color:{{ m.fg }};border:1px solid {{ m.bd }}">{{ m.text }}</div>
-              </div>
-            </sc-for>
-            <sc-if value="{{ ai.busy }}"><div style="display:flex;justify-content:flex-start"><div style="font-size:13px;color:#667085;background:#F3F1FA;border-radius:14px;padding:10px 15px">DATO is thinking…</div></div></sc-if>
-          </div>
-          <form sc-camel-on-submit="{{ ai.submit }}" style="display:flex;gap:10px;align-items:flex-end;border-top:1px solid #ECE9F4;padding-top:12px">
-            <input value="{{ ai.q }}" sc-camel-on-change="{{ ai.onQ }}" placeholder="Ask DATO about your CRM…" style="flex:1;height:46px;border:1px solid #E5E2EF;border-radius:12px;padding:0 16px;font-size:14px;background:#fff;outline:none" style-focus="border-color:#6C3FEB;box-shadow:0 0 0 3px #EFEAFF">
-            <button type="submit" disabled="{{ ai.busy }}" style="height:46px;padding:0 20px;border:none;border-radius:12px;background:#6C3FEB;color:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(108,63,235,.25)" style-hover="background:#5A2FD4">Ask</button>
-          </form>
-        </div>
-        </sc-if>
 
         <sc-if value="{{ v.activities }}">
         <div style="display:flex;flex-direction:column;gap:18px">
@@ -718,6 +679,38 @@
 </div>
 </sc-if>
 
+<sc-if value="{{ showDato }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;right:22px;bottom:22px;z-index:95;display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+  <sc-if value="{{ ai.open }}">
+  <div style="width:min(410px,92vw);height:min(560px,76vh);background:#fff;border:1px solid #E6E2F2;border-radius:18px;box-shadow:0 24px 60px rgba(40,20,100,.28);display:flex;flex-direction:column;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#6C3FEB,#22C3D6)">
+      <span style="width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ icAi }}"></path></svg></span>
+      <div style="flex:1;min-width:0"><div style="font-weight:700;color:#fff;font-size:15px;line-height:1.1">DATO</div><div style="font-size:11px;color:rgba(255,255,255,.85)">AI analyst for your CRM</div></div>
+      <button sc-camel-on-click="{{ ai.clear }}" title="New chat" style="border:none;background:rgba(255,255,255,.18);color:#fff;font-size:11.5px;font-weight:600;border-radius:8px;padding:5px 9px;cursor:pointer">New</button>
+      <button sc-camel-on-click="{{ ai.close }}" title="Close" style="width:28px;height:28px;border:none;background:rgba(255,255,255,.18);color:#fff;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="{{ icX }}"></path></svg></button>
+    </div>
+    <div ref="{{ aiRef }}" style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px">
+      <sc-if value="{{ ai.empty }}">
+        <div style="color:#667085;font-size:13px">
+          <div style="font-weight:600;color:#344054;margin-bottom:10px">Ask me anything about your CRM —</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <sc-for list="{{ ai.suggest }}" as="sg" hint-placeholder-count="4"><button sc-camel-on-click="{{ sg.go }}" style="text-align:left;border:1px solid #ECE9F4;background:#FAF8FF;border-radius:10px;padding:9px 11px;font-size:12.5px;color:#344054;cursor:pointer" style-hover="border-color:#CDBDF9">{{ sg.q }}</button></sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <sc-for list="{{ ai.msgs }}" as="m" hint-placeholder-count="0"><div style="display:flex;justify-content:{{ m.align }}"><div style="max-width:88%;white-space:pre-wrap;line-height:1.5;font-size:13px;border-radius:13px;padding:9px 12px;background:{{ m.bg }};color:{{ m.fg }};border:1px solid {{ m.bd }}">{{ m.text }}</div></div></sc-for>
+      <sc-if value="{{ ai.busy }}"><div style="display:flex;justify-content:flex-start"><div style="font-size:12.5px;color:#667085;background:#F3F1FA;border-radius:13px;padding:9px 12px">DATO is thinking…</div></div></sc-if>
+    </div>
+    <form sc-camel-on-submit="{{ ai.submit }}" style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid #ECE9F4">
+      <input value="{{ ai.q }}" sc-camel-on-change="{{ ai.onQ }}" placeholder="Ask DATO…" style="flex:1;height:40px;border:1px solid #E5E2EF;border-radius:10px;padding:0 13px;font-size:13.5px;outline:none;background:#fff" style-focus="border-color:#6C3FEB;box-shadow:0 0 0 3px #EFEAFF">
+      <button type="submit" disabled="{{ ai.busy }}" style="height:40px;padding:0 15px;border:none;border-radius:10px;background:#6C3FEB;color:#fff;font-weight:600;font-size:13.5px;cursor:pointer" style-hover="background:#5A2FD4">Ask</button>
+    </form>
+  </div>
+  </sc-if>
+  <button sc-camel-on-click="{{ ai.toggle }}" title="Ask DATO" style="width:56px;height:56px;border:none;border-radius:50%;background:linear-gradient(135deg,#6C3FEB,#22C3D6);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(108,63,235,.45)" style-hover="filter:brightness(1.08)"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ icAi }}"></path></svg></button>
+</div>
+</sc-if>
+
 <sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
 <div sc-camel-on-click="{{ modal.cancel }}" style="position:fixed;inset:0;background:rgba(18,18,43,.38);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px;overflow:auto">
   <form sc-camel-on-submit="{{ modal.onSubmit }}" sc-camel-on-click="{{ stop }}" style="width:min(680px,100%);background:#fff;border-radius:16px;border:1px solid #ECE9F4;box-shadow:0 24px 60px rgba(40,20,100,.25);display:flex;flex-direction:column">
@@ -758,7 +751,7 @@ class Component extends DCLogic {
     mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     monL:['January','February','March','April','May','June','July','August','September','October','November','December'],
     pal:['#7C4DFF','#A78BFA','#6AA9FF','#22C3D6','#A5A3B8','#D8D6E4'],
-    nav:[['dashboard','Dashboard','as'],['leads','Leads','asl'],['pipeline','Pipeline','al'],['reports','Daily Reports','asl'],['business','Business','a'],['ai','DATO','a'],['team','Team','a'],['settings','Settings','a']],
+    nav:[['dashboard','Dashboard','as'],['leads','Leads','asl'],['pipeline','Pipeline','al'],['reports','Daily Reports','asl'],['business','Business','a'],['team','Team','a'],['settings','Settings','a']],
     bizGoal:12600000, bizLabel:'Nov 2026 – Mar 2027',
     bizMonths:['2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12','2027-01','2027-02','2027-03'],
     bizTargetMonths:['2026-11','2026-12','2027-01','2027-02','2027-03']
@@ -979,7 +972,7 @@ class Component extends DCLogic {
       cols:{contact:true,source:true,owner:true,status:true,priority:true,value:true,last:true,next:true,created:true},
       tFrom:'',tTo:'',tReach:'',tOpen:false,hov:null,acqM:'leads',srcM:'count',pRep:'',pSource:'',pPri:'',pQ:'',dragId:null,dragOver:null,
       rTab:'daily',rWeek:rd,rpDate:rd,rpPeriod:'day',rpDetail:null,rf:uid?this.loadRf(uid,rd,data):null,
-      fuOwner:'',showDone:false,mView:'calendar',mMonth:T.slice(0,7),bMonth:T.slice(0,7),bRep:'',bCat:'',teamSel:null,xfer:'',aiMsgs:[],aiQ:'',aiBusy:false,
+      fuOwner:'',showDone:false,mView:'calendar',mMonth:T.slice(0,7),bMonth:T.slice(0,7),bRep:'',bCat:'',teamSel:null,xfer:'',aiMsgs:[],aiQ:'',aiBusy:false,aiOpen:false,
       modal:null,form:{},showErr:false,toast:'',bell:false,menu:false,sq:'',sOpen:false,srcNew:'',rfLabel:'',rfType:'number',booting:true};
   }
 
@@ -1151,7 +1144,15 @@ class Component extends DCLogic {
     const win=[B[0][0],r[1]],LW=base.L.filter(l=>this.inR(l.created,win)),MW=base.M.filter(x=>this.inR(x.date,win)),lab=B.map(b=>this.fmt(b[0]));
     const defs=[['Total Leads',c=>c.L.length,'n','leads'],['Qualified Leads',c=>c.L.filter(l=>l.reached>=1).length,'n','target'],['Meetings Booked',c=>c.M.length,'n','meetings'],['Proposals Sent',c=>c.L.filter(l=>l.reached>=2).length,'n','file'],['Open Pipeline Value',c=>c.L.filter(l=>l.s<=2).reduce((a,l)=>a+l.value,0),'$','rupee'],['Deals Won',c=>c.W.length,'n','trophy'],['Conversion Rate',c=>c.L.length?Math.min(100,c.W.length/c.L.length*100):0,'%','trend']];
     const clicks=[()=>this.goLeads({}),()=>this.goLeads({tReach:1}),()=>this.goLeads({tReach:1}),()=>this.goLeads({tReach:2}),()=>this.goLeads({tOpen:true}),()=>this.goLeads({tStatus:'3',tFrom:'',tTo:''}),()=>this.goLeads({})];
-    const kpis=this.kpiCards(defs,base,r,B,clicks);
+    const allLeads=s.data.leads.filter(l=>!l.adminOnly), DK=s.data.leads.filter(l=>l.adminOnly&&l.fromDeals);
+    const isWonD=l=>l.dealType==='closed'||l.s===3, isLostD=l=>l.s===4, fy=k=>k>='2026-04'&&k<='2026-12', sumV=a=>a.reduce((x,l)=>x+(l.value||0),0);
+    const wonFY=DK.filter(l=>isWonD(l)&&fy(l.dealMonthKey)), openD=DK.filter(l=>!isWonD(l)&&!isLostD(l));
+    const neu={dc:'#667085',dbg:'#F1F0F7',arrow:this.ic.dots,vs:'',spark:'',sparkA:''};
+    const kpis=[
+      Object.assign({label:'Total Leads',value:String(allLeads.length),icon:this.ic.leads,delta:'in CRM',cur:'pointer',click:()=>this.go('leads')},neu),
+      Object.assign({label:'Meetings Booked',value:String(s.data.meetings.length),icon:this.ic.meetings,delta:'all time',cur:'pointer',click:()=>this.go('meetings')},neu),
+      Object.assign({label:'Won Sales · 2026',value:this.money(sumV(wonFY)),icon:this.ic.trophy,delta:wonFY.length+' deals',cur:'pointer',click:()=>this.go('business')},neu),
+      Object.assign({label:'Open Pipeline',value:this.money(sumV(openD)),icon:this.ic.rupee,delta:openD.length+' open',cur:'pointer',click:()=>this.go('business')},neu)];
     const tab=(k,l,key)=>({label:l,bg:s[key]===k?'#fff':'transparent',color:s[key]===k?'#12122B':'#667085',sh:s[key]===k?'0 1px 2px rgba(40,20,100,.12)':'none',set:()=>this.setState({[key]:k})});
     const pr={leads:()=>true,qualified:l=>l.reached>=1,won:()=>true}[s.acqM],isW=s.acqM==='won',src0=isW?base.L.filter(l=>l.s===3&&this.inR(l.wonDate||'',win)):LW;
     const acq=B.map(b=>src0.filter(l=>this.inR(isW?l.wonDate:l.created,b)&&pr(l)).length),acqC=isW?cur.W.length:cur.L.filter(pr).length,acqP=isW?prv.W.length:prv.L.filter(pr).length;
@@ -1161,7 +1162,6 @@ class Component extends DCLogic {
     w.push(this.W(Object.assign(this.donut(top,s.srcM==='value'?v=>this.money(v):null),{title:'Leads by Source',center:s.srcM==='value'?'Pipeline value':'Total Leads',tabs:[tab('count','Leads','srcM'),tab('value','Value','srcM')],onSeg:i=>this.goLeads(top[i].label!=='Others'?{tSource:top[i].label}:{})})));
     const prob=[0.1,0.3,0.6,1,0,0],stV=K.stages.map((n,i)=>base.L.filter(l=>l.s===i).reduce((a,l)=>a+l.value,0)),sc2=K.stages.map((n,i)=>base.L.filter(l=>l.s===i).length),openV=stV[0]+stV[1]+stV[2],wtd=stV[0]*prob[0]+stV[1]*prob[1]+stV[2]*prob[2],totV=stV.reduce((a,b)=>a+b,0)||1;
     const stg=K.stages.map((n,i)=>({name:n,count:sc2[i]+' leads',val:this.money(stV[i]),share:Math.round(stV[i]/totV*100)+'%',bt:K.dot[i]}));
-    if(admin) w.push(this.W({col:'1 / -1',title:'Estimated Pipeline',sub:'Based on all '+base.L.length+' leads',stats:[{k:'Open pipeline',v:this.money(openV)},{k:'Weighted forecast',v:this.money(wtd)},{k:'Won to date',v:this.money(stV[3])},{k:'Avg. open deal',v:this.money((sc2[0]+sc2[1]+sc2[2])?openV/(sc2[0]+sc2[1]+sc2[2]):0)}],bar:K.stages.map((n,i)=>({w:stV[i]/totV*100,c:K.dot[i],t:n+': '+this.money(stV[i])})).filter(x=>x.w>0),link:'View all leads →',go:e=>{if(e&&e.preventDefault)e.preventDefault();this.goLeads({tFrom:'',tTo:''});},isStrip:true,strip:stg,onStrip:i=>this.goLeads({tStatus:String(i),tFrom:'',tTo:''})}));
     if(admin){ const tm=s.data.members.filter(x=>x.role!=='admin').map(x=>{ const ls=cur.L.filter(l=>l.owner===x.id); return {id:x.id,name:x.name,ls:ls.length,mt:cur.M.filter(y=>y.owner===x.id).length,q:ls.filter(l=>l.reached>=1).length,won:ls.filter(l=>l.s===3).length}; }).filter(x=>x.ls>0).sort((a,b)=>b.ls-a.ls).slice(0,6);
       w.push(this.W({title:'Team Performance',link:'View All',go:e=>{if(e&&e.preventDefault)e.preventDefault();this.go('team');},isTable:true,first:'Rep',head:['Leads','Meetings','Qualified','Conversion'],tcols:'1.5fr repeat(4,minmax(0,1fr))',trs:tm.map(x=>({ini:this.ini(x.name),name:x.name,open:()=>this.goLeads({tOwner:x.id}),cells:[{t:x.ls},{t:x.mt},{t:x.q},{t:Math.round(x.won/x.ls*100)+'%',bg:'#DCFCE7',fg:'#15803D',pad:'2px 10px',fw:600}].map(c=>Object.assign({bg:'transparent',fg:'#12122B',pad:'0',fw:500},c))}))})); }
     const mt=B.map(b=>MW.filter(x=>this.inR(x.date,b)).length);
@@ -1177,14 +1177,7 @@ class Component extends DCLogic {
     const rd=this.lastWd(T),sub=s.data.reports.some(x=>x.uid===m.id&&x.date===rd),lgm=s.data.members.filter(x=>x.team==='Lead Generation'&&x.active),nsub=lgm.filter(x=>s.data.reports.some(y=>y.uid===x.id&&y.date===rd)).length;
     const rail=admin?{text:nsub+' of '+lgm.length+' lead generation reports are in for '+this.fmt(rd)+'. Reminders go out at 6:00 PM IST (Mon – Fri).',cta:'Review Daily Reports',go:()=>this.go('reports')}:{text:sub?'Your report for '+this.fmt(rd)+' is submitted. You can still edit it today.':'Submit your sales activity update before 6:00 PM IST (Mon – Fri).',cta:sub?'View / Edit Report':"Submit Today's Report",go:()=>this.go('reports')};
     Object.assign(rail,{tasks,taskCount:fs.length,noTasks:!fs.length,acts:feed,goAct:e=>{if(e&&e.preventDefault)e.preventDefault();this.go('leads');}});
-    const DEAL=s.data.leads.filter(l=>l.adminOnly&&l.fromDeals);
-    const dWon=DEAL.filter(l=>l.dealType==='closed'||l.s===3), dOpen=DEAL.filter(l=>!(l.dealType==='closed'||l.s===3)&&l.s!==4), dSum=a=>a.reduce((x,l)=>x+(l.value||0),0);
-    const winFocus=DEAL.filter(l=>K.bizTargetMonths.indexOf(l.dealMonthKey)>-1), tWon=dSum(winFocus.filter(l=>l.dealType==='closed'||l.s===3)), tPct=Math.round(tWon/K.bizGoal*100);
-    const dealStrip=[
-      {label:'Open deal pipeline',value:this.money(dSum(dOpen)),sub:dOpen.length+' deals pursuing',color:'#6C3FEB',go:()=>this.go('business')},
-      {label:'Won deals (total)',value:this.money(dSum(dWon)),sub:dWon.length+' deals closed',color:'#16A34A',go:()=>this.go('business')},
-      {label:'Target '+K.bizLabel,value:this.money(K.bizGoal),sub:'Won '+this.money(tWon)+' · '+tPct+'%',color:'#F59E0B',go:()=>this.go('business')}];
-    return Object.assign({hdr:{title:'Sales CRM',sub:'Track leads, pipeline and team performance',add:true,filters:true},kpis,widgets:w,rail,dealStrip,hasDeals:admin&&DEAL.length>0},this.vFilters()); }
+    return Object.assign({hdr:{title:'Sales CRM',sub:'Track leads, pipeline and team performance',add:true,filters:true},kpis,widgets:w,rail},this.vFilters()); }
   completeFu(id){ this.mut((d)=>{ const f=d.fus.find(x=>x.id===id); d.fus=d.fus.map(x=>x.id===id?Object.assign({},x,{status:'Completed'}):x); this.syncNext(d,f.leadId); this.addAct(d,f.leadId,'call',f.type+' follow-up completed: '+f.notes,this.state.uid); },{toast:'Follow-up marked complete'}); clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:''}),2400); }
 
   /* ---------- shell ---------- */
@@ -1214,6 +1207,7 @@ class Component extends DCLogic {
     o.search={q:s.sq,onQ:e=>this.setState({sq:e.target.value,sOpen:true}),onFocus:()=>this.setState({sOpen:true}),res,show:s.sOpen&&!!sq,none:s.sOpen&&!!sq&&!res.length};
     o.anyOpen=s.bell||s.menu||s.colsOpen||(s.sOpen&&!!sq); o.closeAll=()=>this.setState({bell:false,menu:false,colsOpen:false,sOpen:false});
     o.addLead=()=>this.openModal('lead');
+    o.showDato=admin; if(admin) o.ai=this.datoVals();
     return o; }
 
   field(fk,k,label,type,o){ o=o||{}; const s=this.state,val=s[fk][k]===undefined?'':s[fk][k],bad=s.showErr&&o.req&&!String(val).trim();
@@ -1235,7 +1229,7 @@ class Component extends DCLogic {
   vModal(){ const md=this.state.modal; if(!md||!this.modalDef) return {modal:null}; return {modal:this.modalDef(md)}; }
 
   renderVals(){ const s=this.state,m=this.me(),o=this.vShell(); if(!m) return o;
-    const f={dashboard:'vDash',leads:'vLeads',lead:'vLead',pipeline:'vPipe',business:'vBiz',ai:'vAI',activities:'vAct',reports:'vRep',meetings:'vMeet',team:'vTeam',analytics:'vAna',settings:'vSet'}[s.view];
+    const f={dashboard:'vDash',leads:'vLeads',lead:'vLead',pipeline:'vPipe',business:'vBiz',activities:'vAct',reports:'vRep',meetings:'vMeet',team:'vTeam',analytics:'vAna',settings:'vSet'}[s.view];
     if(f&&this[f]) Object.assign(o,this[f]());
     Object.assign(o,this.vModal()); o.toast=s.toast; return o; }
   /* ---------- mutations ---------- */
@@ -1380,7 +1374,7 @@ class Component extends DCLogic {
       mkcol('canclose','Can Close','In proposal / contract — near closing','#F59E0B',canClose.map(card(1)),2),
       mkcol('closed','Closed / Won','Won this month','#16A34A',closed.map(card(2)),3)];
     return {bz:{windowLabel:K.bizLabel,monthLabel:mlab(bm),
-      months:K.bizMonths.map(k=>({label:short(k),key:k,go:()=>this.setState({bMonth:k}),bg:k===bm?'#6C3FEB':'#fff',fg:k===bm?'#fff':'#475467',bd:k===bm?'#6C3FEB':'#E5E2EF'})),
+      monthKey:bm,onMonth:e=>this.setState({bMonth:e.target.value}),monthOpts:K.bizMonths.map(k=>({v:k,l:mlab(k)})),
       rep:s.bRep,onRep:e=>this.setState({bRep:e.target.value}),reps:[{v:'',l:'All owners'}].concat(d.members.filter(m=>m.active).map(m=>({v:m.id,l:m.name}))),
       hasTarget:!!monthTarget,target:monthTarget?this.money(monthTarget):'—',targetWon:this.money(sum(wonM)),tgtPct:tgtPct+'%',tgtPctN:tgtPct,
       kpis:[
@@ -1388,15 +1382,18 @@ class Component extends DCLogic {
         {label:'Closed / Won',value:this.money(sum(wonM)),sub:wonM.length+' deal'+(wonM.length===1?'':'s')+' won',color:'#16A34A'},
         {label:'Open pipeline',value:this.money(sum(openM)),sub:openM.length+' deal'+(openM.length===1?'':'s')+' in play',color:'#6C3FEB'}],
       cols:cols}}; }
-  /* ---------- DATO (AI assistant) ---------- */
-  vAI(){ const s=this.state;
+  /* ---------- DATO (floating AI assistant) ---------- */
+  datoVals(){ const s=this.state;
     const sugg=['How are we tracking against the Nov 2026 – Mar 2027 target?','Which open deals are most likely to close this month?','What is our total won revenue so far this year?','Break the open pipeline down by owner.'];
     const msgs=s.aiMsgs.map(m=>({text:m.text,align:m.role==='user'?'flex-end':'flex-start',
-      bg:m.role==='user'?'#6C3FEB':'#fff',fg:m.role==='user'?'#fff':'#12122B',bd:m.role==='user'?'#6C3FEB':'#ECE9F4'}));
-    return {ai:{msgs,empty:!s.aiMsgs.length,busy:s.aiBusy,q:s.aiQ,
+      bg:m.role==='user'?'#6C3FEB':'#F3F1FA',fg:m.role==='user'?'#fff':'#12122B',bd:m.role==='user'?'#6C3FEB':'#ECE9F4'}));
+    return {msgs,empty:!s.aiMsgs.length,busy:s.aiBusy,q:s.aiQ,open:s.aiOpen,
+      toggle:()=>this.setState({aiOpen:!this.state.aiOpen}),
+      close:()=>this.setState({aiOpen:false}),
+      clear:()=>this.setState({aiMsgs:[]}),
       onQ:e=>this.setState({aiQ:e.target.value}),
       submit:e=>{ if(e&&e.preventDefault) e.preventDefault(); this.askDato(this.state.aiQ); },
-      suggest:sugg.map(q=>({q,go:()=>this.askDato(q)}))}}; }
+      suggest:sugg.map(q=>({q,go:()=>this.askDato(q)}))}; }
   /* ---------- activities (follow-ups) ---------- */
   vAct(){ const s=this.state,K=this.K,T=this.today(),d=s.data,admin=this.isAdmin(),me=this.me();
     const F=d.fus.filter(f=>admin?(!s.fuOwner||f.owner===s.fuOwner):f.owner===me.id), isOpen=f=>f.status==='Pending'||f.status==='Rescheduled';
